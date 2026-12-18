@@ -1,0 +1,54 @@
+/* VIMC — generated from tokens.json */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/Montserrat-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root, [data-theme="light"] {
+  --vimc-blue: #0077c2;
+  --vimc-navy: #203380;
+  --white: #ffffff;
+  --black: #000000;
+  --logo-navy: #25327b;
+  --logo-blue: #0e76bc;
+  --logo-cyan: #00aeef;
+  --logo-sky: #aae0fa;
+  --surface: var(--white);
+  --surface-tint: var(--logo-sky);
+  --ink: var(--black);
+  --heading: var(--vimc-navy);
+  --accent: var(--vimc-blue);
+  --on-accent: var(--white);
+  --link: var(--vimc-blue);
+  --focus-ring: var(--vimc-navy);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-8: 32px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+  --font-sans: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.display { font-family: var(--font-sans); font-size: 48px; line-height: 56px; font-weight: 700; }
+.h1 { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 700; }
+.h2 { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; }
+.h3 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }

@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaccine Impact Modelling Consortium — Design System Demo</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
+  <link rel="shortcut icon" href="assets/favicons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    /*
+     * Congruent neutral & status extensions
+     * As noted in README.md, the brand board defines no greys or status colours;
+     * web tools should define self-consistent, WCAG AA-compliant greys and status
+     * colours congruent with vimc-navy (#203380) and vimc-blue (#0077c2).
+     */
+    :root {
+      --border-subtle: #c8d1e6;
+      --border-strong: #6b789c;
+      --surface-muted: #f4f7fc;
+      --ink-muted: #3b4668; /* 9.2:1 on white */
+
+      --status-success: #0d6848; /* 6.8:1 on white */
+      --status-success-bg: #e6f5ef;
+      --status-warning: #7a4b00; /* 7.0:1 on white */
+      --status-warning-bg: #fef4e2;
+      --status-error: #a61b2b; /* 6.7:1 on white */
+      --status-error-bg: #fdebec;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography colour defaults aligned with tokens.json */
+    h1, h2, h3, h4, .display, .h1, .h2, .h3 {
+      color: var(--heading);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Links: underlined so they are never distinguished by colour alone */
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    a:hover {
+      color: var(--heading);
+    }
+
+    /* On surface-tint, vimc-blue is 3.3:1; use heading (8.0:1) or ink (14.8:1) */
+    .on-tint a {
+      color: var(--heading);
+    }
+
+    /* Keyboard focus: 2px solid focus-ring (navy) offset by 2px of surface */
+    :focus-visible,
+    .focus-demo {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -100px;
+      z-index: 1000;
+      background: var(--surface);
+      color: var(--heading);
+      padding: var(--space-2) var(--space-4);
+      border: 2px solid var(--focus-ring);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    /* Layout shell */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-8);
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 var(--space-4);
+      }
+      .display {
+        font-size: 32px;
+        line-height: 40px;
+      }
+    }
+
+    /* Site Header: Logo strictly on white (surface) */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      text-decoration: none;
+    }
+
+    .brand-lockup img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border-subtle);
+    }
+
+    .portal-title {
+      color: var(--heading);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    /* Mark used alone inside a circular avatar on white surface */
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1.5px solid var(--vimc-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-1);
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Navy header/section bar (contains no logo; white text on vimc-navy = 11.4:1) */
+    .navy-nav-bar {
+      background: var(--vimc-navy);
+      color: var(--white);
+    }
+
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-4);
+      padding: var(--space-2) 0;
+      list-style: none;
+      margin: 0;
+    }
+
+    .section-nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .section-nav a:hover {
+      border-bottom-color: var(--logo-sky);
+      color: var(--white);
+    }
+
+    .section-nav a:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: calc(var(--space-8) * 1.5) 0 var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      color: var(--heading);
+      margin-bottom: var(--space-2);
+      display: block;
+    }
+
+    .hero-copy {
+      margin-top: var(--space-4);
+      max-width: 64ch;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    /* Surface-tint callout */
+    .callout-tint {
+      background: var(--surface-tint);
+      color: var(--ink);
+      border-left: 4px solid var(--vimc-navy);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-8);
+    }
+
+    .callout-tint .h3,
+    .callout-tint .label {
+      color: var(--heading);
+    }
+
+    /* Sections */
+    .ds-section {
+      padding: calc(var(--space-8) * 1.5) 0;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 132px;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-8);
+      max-width: 72ch;
+    }
+
+    .section-header p {
+      margin-top: var(--space-2);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-8);
+    }
+
+    .card-compact {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    /* Logo specimens */
+    .logo-stage {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-8);
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .logo-stage img.landscape-specimen {
+      max-width: 100%;
+      height: auto;
+      max-height: 84px;
+      object-fit: contain;
+    }
+
+    .logo-stage img.portrait-specimen {
+      width: auto;
+      height: 148px;
+      object-fit: contain;
+    }
+
+    .mark-examples {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .app-tile {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 6px rgba(32, 51, 128, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-2);
+    }
+
+    .app-tile img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .favicon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-8);
+      margin-top: var(--space-4);
+    }
+
+    .favicon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .favicon-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Do / Don't rules */
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-4) 0 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm);
+    }
+
+    .rule-do {
+      background: var(--status-success-bg);
+      border-left: 4px solid var(--status-success);
+    }
+
+    .rule-dont {
+      background: var(--status-error-bg);
+      border-left: 4px solid var(--status-error);
+    }
+
+    .rule-badge {
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      min-width: 48px;
+    }
+
+    .rule-do .rule-badge {
+      color: var(--status-success);
+    }
+
+    .rule-dont .rule-badge {
+      color: var(--status-error);
+    }
+
+    /* Colour Swatches */
+    .swatch-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-fill {
+      height: 96px;
+      padding: var(--space-4);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .swatch-body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      flex: 1;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface-muted);
+      color: var(--heading);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .on-tint code {
+      background: var(--surface);
+    }
+
+    /* Contrast Pairing Matrix */
+    .pairing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 900px) {
+      .pairing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pairing-box {
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    /* Typography Table */
+    .spec-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      background: var(--surface);
+    }
+
+    th {
+      padding: var(--space-4);
+      border-bottom: 2px solid var(--vimc-navy);
+      color: var(--heading);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-2) var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-highlighted td {
+      background: var(--surface-tint);
+      color: var(--ink);
+    }
+
+    tr.row-highlighted td a {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    /* Spacing & Radius Visualisers */
+    .space-row {
+      display: grid;
+      grid-template-columns: 130px 90px 1fr;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .space-bar {
+      height: 20px;
+      background: var(--vimc-blue);
+      border-radius: 2px;
+    }
+
+    .radius-demo-box {
+      height: 88px;
+      border: 2px solid var(--vimc-navy);
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--heading);
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      text-decoration: none;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--vimc-navy);
+      border-color: var(--vimc-navy);
+      color: var(--on-accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--heading);
+      border-color: var(--vimc-navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-tint);
+      color: var(--heading);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--heading);
+      border-color: transparent;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-sm {
+      font-size: 14px;
+      line-height: 20px;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Pills & Tags */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .pill {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      padding: var(--space-1) var(--space-4);
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--vimc-navy);
+      background: var(--surface);
+      color: var(--heading);
+      cursor: pointer;
+    }
+
+    .pill[aria-pressed="true"],
+    .pill.is-selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .pill:hover:not([aria-pressed="true"]):not(.is-selected) {
+      background: var(--surface-tint);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--vimc-navy);
+      color: var(--heading);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .tag-tint {
+      background: var(--surface-tint);
+      color: var(--heading);
+      border-color: var(--vimc-navy);
+    }
+
+    .tag-success {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+      border-color: var(--status-success);
+    }
+
+    .tag-warning {
+      background: var(--status-warning-bg);
+      color: var(--status-warning);
+      border-color: var(--status-warning);
+    }
+
+    .tag-error {
+      background: var(--status-error-bg);
+      color: var(--status-error);
+      border-color: var(--status-error);
+    }
+
+    /* Forms */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .field-label {
+      font-weight: 600;
+      color: var(--heading);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .input,
+    .select,
+    .textarea {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2) var(--space-4);
+      width: 100%;
+    }
+
+    .input-error {
+      border-color: var(--status-error);
+      background: var(--status-error-bg);
+    }
+
+    .field-hint {
+      color: var(--ink-muted);
+    }
+
+    .field-error-msg {
+      color: var(--status-error);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .choice-row input[type="checkbox"],
+    .choice-row input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    /* Status Alerts */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      border-left: 4px solid;
+    }
+
+    .alert-success {
+      background: var(--status-success-bg);
+      border-color: var(--status-success);
+    }
+
+    .alert-warning {
+      background: var(--status-warning-bg);
+      border-color: var(--status-warning);
+    }
+
+    .alert-error {
+      background: var(--status-error-bg);
+      border-color: var(--status-error);
+    }
+
+    .alert-icon {
+      font-weight: 700;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .alert-success .alert-icon { background: var(--status-success); }
+    .alert-warning .alert-icon { background: var(--status-warning); }
+    .alert-error .alert-icon { background: var(--status-error); }
+
+    /* Reporting Portal Application Demo */
+    .portal-shell {
+      border: 2px solid var(--vimc-navy);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .portal-topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .portal-toolbar {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .portal-body {
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      color: var(--heading);
+      margin: var(--space-1) 0;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Dialog */
+    dialog.vimc-dialog {
+      border: 2px solid var(--vimc-navy);
+      border-radius: var(--radius-md);
+      padding: var(--space-8);
+      max-width: 520px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 16px 40px rgba(32, 51, 128, 0.24);
+    }
+
+    dialog.vimc-dialog::backdrop {
+      background: rgba(32, 51, 128, 0.45);
+    }
+
+    .site-footer {
+      padding: var(--space-8) 0;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header: Logo sits strictly on white (surface) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" width="216" height="68">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div>
+          <div class="label" style="color: var(--heading);">Design System v1</div>
+          <div class="portal-title">Web Tools &amp; Reporting Portal</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="body-small">Touchstone: <code>202610gavi-4</code></span>
+        <span class="avatar-circle" title="VIMC mark inside a circular avatar on white surface">
+          <img src="assets/Logos/vimc-mark.png" alt="VIMC logo">
+        </span>
+      </div>
+    </div>
+
+    <!-- Navy navigation bar (no logo placed on navy) -->
+    <nav class="navy-nav-bar" aria-label="Design system sections">
+      <div class="container">
+        <ul class="section-nav">
+          <li><a href="#identity">1. Identity &amp; Logos</a></li>
+          <li><a href="#colour">2. Colour &amp; Contrast</a></li>
+          <li><a href="#typography">3. Typography</a></li>
+          <li><a href="#spacing-shape">4. Spacing &amp; Shape</a></li>
+          <li><a href="#components">5. Components &amp; Focus</a></li>
+          <li><a href="#charts">6. Charts</a></li>
+          <li><a href="#reporting-portal">7. Reporting Portal</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="label eyebrow">Visual Identity &amp; Interface Foundations</span>
+          <h1 class="display">Vaccine Impact Modelling Consortium</h1>
+          <p class="body hero-copy">
+            This living reference demonstrates every aspect of the <strong>VIMC</strong> design system for scientific web applications such as the <strong>Reporting Portal</strong>. Built directly from <code>tokens.css</code> and <code>tokens.json</code>, it showcases official brand colours, Montserrat variable typography, 4px spatial rhythm, WCAG AA accessibility, direct-labelled chart palettes, and interactive interface patterns.
+          </p>
+          <div class="action-row">
+            <!-- One primary accent action in this group -->
+            <a class="btn btn-primary" href="#reporting-portal">Explore Reporting Portal demo</a>
+            <button class="btn btn-secondary" type="button" id="open-dialog-hero">Open sample packet dialog</button>
+            <a href="#colour">View WCAG AA token pairings</a>
+          </div>
+        </div>
+
+        <aside class="callout-tint on-tint" aria-labelledby="naming-callout-heading">
+          <div class="label" style="margin-bottom: var(--space-1);">Editorial &amp; Naming Standard</div>
+          <h2 class="h3" id="naming-callout-heading">Core conventions at a glance</h2>
+          <p class="body" style="margin-top: var(--space-2);">
+            Write <strong>Vaccine Impact Modelling Consortium</strong> in full on first use with British spelling (<em>Modelling</em>, not <em>Modeling</em>), then shorten to <strong>VIMC</strong>. Our Packit instance is called the <a href="#reporting-portal">Reporting Portal</a>.
+          </p>
+          <p class="body-small" style="margin-top: var(--space-4);">
+            Surface token: <code>--surface-tint</code> (<code>#aae0fa</code>) paired with <code>--heading</code> (8.0:1) and <code>--ink</code> (14.8:1).
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Identity & Logos -->
+    <section class="ds-section" id="identity">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 01</span>
+          <h2 class="h1">Logo Lockups, Mark &amp; Favicons</h2>
+          <p class="body">
+            All VIMC logos are full-colour raster masters placed exclusively on <code>white</code> / <code>--surface</code>, always carrying the alt text <code>"VIMC logo"</code>, and never stretched, recoloured, or given visual effects.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Landscape -->
+          <article class="card-compact">
+            <div class="logo-stage">
+              <img class="landscape-specimen" src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo">
+            </div>
+            <span class="label" style="color: var(--heading);">Primary Lockup</span>
+            <h3 class="h3" style="margin-top: var(--space-1);">Landscape Logo</h3>
+            <p class="body-small" style="margin-top: var(--space-2);">
+              <code>assets/Logos/vimc-logo-landscape.png</code> (5609 × 1762 px). Use whenever the full two-line wordmark fits comfortably on a white surface.
+            </p>
+          </article>
+
+          <!-- Portrait -->
+          <article class="card-compact">
+            <div class="logo-stage">
+              <img class="portrait-specimen" src="assets/Logos/vimc-logo-portrait.png" alt="VIMC logo">
+            </div>
+            <span class="label" style="color: var(--heading);">Vertical Lockup</span>
+            <h3 class="h3" style="margin-top: var(--space-1);">Portrait Logo</h3>
+            <p class="body-small" style="margin-top: var(--space-2);">
+              <code>assets/Logos/vimc-logo-portrait.png</code> (3435 × 6025 px). Use when the full name is required and vertical space is ample while horizontal width is constrained.
+            </p>
+          </article>
+
+          <!-- Mark alone -->
+          <article class="card-compact">
+            <div class="logo-stage">
+              <div class="mark-examples">
+                <div class="app-tile" title="Square app tile">
+                  <img src="assets/Logos/vimc-mark.png" alt="VIMC logo">
+                </div>
+                <div class="avatar-circle" style="width: 64px; height: 64px;" title="Circular avatar">
+                  <img src="assets/Logos/vimc-mark.png" alt="VIMC logo" style="height: 42px;">
+                </div>
+              </div>
+            </div>
+            <span class="label" style="color: var(--heading);">Constrained Spaces Only</span>
+            <h3 class="h3" style="margin-top: var(--space-1);">Drop Mark</h3>
+            <p class="body-small" style="margin-top: var(--space-2);">
+              <code>assets/Logos/vimc-mark.png</code> (1218 × 1762 px). Reserved for avatars, square tiles, and app icons where a full lockup cannot fit. Never pair with re-typed wordmark text.
+            </p>
+          </article>
+        </div>
+
+        <!-- Favicons & Usage Guardrails -->
+        <div class="grid-2" style="margin-top: var(--space-8);">
+          <div class="card">
+            <span class="label eyebrow">Browser &amp; Device Icons</span>
+            <h3 class="h2">Favicon Suite</h3>
+            <p class="body-small" style="margin-top: var(--space-2);">
+              Supplied in <code>assets/favicons/</code> for browser tabs, iOS home screens, Android manifests, and pinned tiles.
+            </p>
+            <div class="favicon-strip">
+              <div class="favicon-item">
+                <div class="favicon-frame"><img src="assets/favicons/favicon-16x16.png" width="16" height="16" alt="VIMC logo"></div>
+                <span class="body-small">16×16</span>
+              </div>
+              <div class="favicon-item">
+                <div class="favicon-frame"><img src="assets/favicons/favicon-32x32.png" width="32" height="32" alt="VIMC logo"></div>
+                <span class="body-small">32×32</span>
+              </div>
+              <div class="favicon-item">
+                <div class="favicon-frame"><img src="assets/favicons/apple-touch-icon.png" width="48" height="48" alt="VIMC logo"></div>
+                <span class="body-small">Apple Touch</span>
+              </div>
+              <div class="favicon-item">
+                <div class="favicon-frame"><img src="assets/favicons/android-chrome-192x192.png" width="56" height="56" alt="VIMC logo"></div>
+                <span class="body-small">Chrome 192</span>
+              </div>
+              <div class="favicon-item">
+                <div class="favicon-frame"><img src="assets/favicons/drop_narrowcrop.png" style="height: 48px; width: auto;" alt="VIMC logo"></div>
+                <span class="body-small">Narrow crop</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="label eyebrow">Brand Protection</span>
+            <h3 class="h2">Logo Usage Rules</h3>
+            <ul class="rule-list">
+              <li class="rule-item rule-do">
+                <span class="rule-badge">Do</span>
+                <span class="body-small">Place lockups and the drop mark exclusively on <code>white</code> / <code>--surface</code> with unmodified proportions.</span>
+              </li>
+              <li class="rule-item rule-do">
+                <span class="rule-badge">Do</span>
+                <span class="body-small">Use <code>alt="VIMC logo"</code> and let circular UI avatars echo the circles in the drop mark.</span>
+              </li>
+              <li class="rule-item rule-dont">
+                <span class="rule-badge">Don't</span>
+                <span class="body-small">Never place any logo on <code>vimc-navy</code>, <code>vimc-blue</code>, or photographs—no white-out version exists.</span>
+              </li>
+              <li class="rule-item rule-dont">
+                <span class="rule-badge">Don't</span>
+                <span class="body-small">Never recolour, stretch, add shadows to the circles, or pair <code>vimc-mark.png</code> with re-typed text.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Colour & Contrast -->
+    <section class="ds-section" id="colour">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 02</span>
+          <h2 class="h1">Colour Palette, Semantic Tokens &amp; WCAG AA Contrast</h2>
+          <p class="body">
+            Interfaces are built from four official brand colours mapped to semantic role tokens. Four additional blues sampled from the logo artwork are reserved for charts, illustrations, and <code>--surface-tint</code> callouts.
+          </p>
+        </div>
+
+        <!-- Official Palette -->
+        <h3 class="h2" style="margin-bottom: var(--space-4);">Official Interface Palette</h3>
+        <div class="grid-4">
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--vimc-blue); color: var(--white);">
+              <span>vimc-blue</span>
+              <span>4.75:1 on white</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--vimc-blue</code> · <code>#0077c2</code></div>
+              <p class="body-small">The one primary action, underlined links, and selected states. Never use for body text on <code>logo-sky</code> (3.3:1).</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--vimc-navy); color: var(--white);">
+              <span>vimc-navy</span>
+              <span>11.4:1 on white</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--vimc-navy</code> · <code>#203380</code></div>
+              <p class="body-small">Headings, navigation bars, focus rings, and emphasis. Passes AAA on white (11.4:1) and AA on <code>logo-sky</code> (8.0:1).</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--white); color: var(--black); border-bottom: 1px solid var(--border-subtle);">
+              <span>white</span>
+              <span>Surface</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--white</code> · <code>#ffffff</code></div>
+              <p class="body-small">Page and card background (<code>--surface</code>), logo backdrop, and <code>--on-accent</code> text over blue or navy fills.</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--black); color: var(--white);">
+              <span>black</span>
+              <span>21:1 on white</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--black</code> · <code>#000000</code></div>
+              <p class="body-small">Default running body text (<code>--ink</code>) on both <code>--surface</code> (21:1) and <code>--surface-tint</code> (14.8:1).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo / Chart Palette -->
+        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Logo Artwork &amp; Chart Series Blues (Ordered by Lightness)</h3>
+        <div class="grid-4">
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--logo-navy); color: var(--white);">
+              <span>1. logo-navy</span>
+              <span>#25327b</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--logo-navy</code></div>
+              <p class="body-small">Darkest chart series &amp; illustration fill (sampled from "VACCINE IMPACT"). In UI chrome, use <code>--vimc-navy</code> instead.</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--logo-blue); color: var(--white);">
+              <span>2. logo-blue</span>
+              <span>#0e76bc</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--logo-blue</code></div>
+              <p class="body-small">Second chart series &amp; illustration fill (sampled from "MODELLING CONSORTIUM"). In UI chrome, use <code>--vimc-blue</code>.</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--logo-cyan); color: var(--black);">
+              <span>3. logo-cyan</span>
+              <span>#00aeef</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--logo-cyan</code></div>
+              <p class="body-small">Third chart series &amp; decorative fills only. 2.5:1 on white—never use for text or meaningful borders on white.</p>
+            </div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-fill" style="background: var(--logo-sky); color: var(--vimc-navy);">
+              <span>4. logo-sky</span>
+              <span>#aae0fa</span>
+            </div>
+            <div class="swatch-body">
+              <div><code>--logo-sky</code> / <code>--surface-tint</code></div>
+              <p class="body-small">Fourth chart series, callouts, and highlighted rows behind <code>--ink</code> or <code>--heading</code>. Too light for borders (1.4:1).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semantic Contrast Pairings -->
+        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Approved Semantic Pairings vs Disallowed Combinations</h3>
+        <div class="pairing-grid">
+          <div class="pairing-box" style="background: var(--surface); color: var(--ink);">
+            <span class="label" style="color: var(--heading);">Pass · 21:1 &amp; 11.4:1</span>
+            <div class="h3">Heading &amp; Ink on Surface</div>
+            <p class="body-small">Default reading surface with <a href="#colour">underlined link (4.75:1)</a>.</p>
+          </div>
+
+          <div class="pairing-box on-tint" style="background: var(--surface-tint); color: var(--ink);">
+            <span class="label" style="color: var(--heading);">Pass · 8.0:1 &amp; 14.8:1</span>
+            <div class="h3" style="color: var(--heading);">Heading &amp; Ink on Surface-Tint</div>
+            <p class="body-small">Callouts and selected table rows use <a href="#colour">navy underlined links</a>.</p>
+          </div>
+
+          <div class="pairing-box" style="background: var(--accent); color: var(--on-accent); border-color: var(--accent);">
+            <span class="label" style="color: var(--on-accent);">Pass · 4.75:1</span>
+            <div class="h3" style="color: var(--on-accent);">On-Accent on Accent</div>
+            <p class="body-small" style="color: var(--on-accent);">Used for the single primary action button and selected filter pills.</p>
+          </div>
+
+          <div class="pairing-box" style="background: var(--vimc-navy); color: var(--white); border-color: var(--vimc-navy);">
+            <span class="label" style="color: var(--logo-sky);">Pass · 11.4:1</span>
+            <div class="h3" style="color: var(--white);">White on VIMC Navy</div>
+            <p class="body-small" style="color: var(--white);">High-contrast utility headers and emphasis bars (without logos).</p>
+          </div>
+
+          <div class="pairing-box" style="background: var(--surface-tint); border: 2px dashed var(--status-error);">
+            <span class="label" style="color: var(--status-error);">Do Not Use · 3.3:1 Fail</span>
+            <div class="h3" style="color: var(--heading);">Avoid vimc-blue body on Tint</div>
+            <p class="body-small" style="color: var(--ink);"><code>--vimc-blue</code> on <code>--surface-tint</code> is 3.3:1, failing WCAG AA for body copy. Use <code>--ink</code> or <code>--heading</code>.</p>
+          </div>
+
+          <div class="pairing-box" style="background: var(--surface); border: 2px dashed var(--status-error);">
+            <span class="label" style="color: var(--status-error);">Do Not Use · 2.5:1 Fail</span>
+            <div class="h3" style="color: var(--heading);">Avoid logo-cyan text or borders</div>
+            <p class="body-small" style="color: var(--ink);"><code>--logo-cyan</code> (2.5:1) and <code>--logo-sky</code> (1.4:1) are strictly for chart fills and tinted panels, never text.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Typography -->
+    <section class="ds-section" id="typography">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 03</span>
+          <h2 class="h1">Typography — Montserrat Variable Font</h2>
+          <p class="body">
+            Everything is set in <strong>Montserrat</strong> (<code>fonts/</code>, SIL Open Font License). To keep font rendering crisp and efficient, interfaces restrict usage to <strong>three weights</strong>: <code>400</code> (body), <code>600</code> (sub-headings &amp; labels), and <code>700</code> (display &amp; page titles), plus <code>400</code> italic.
+          </p>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="label">Class</th>
+                <th class="label">Specs</th>
+                <th class="label">Specimen &amp; Intended Usage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.display</code></td>
+                <td class="body-small">48 / 56px · <strong>700</strong> · <code>--heading</code></td>
+                <td>
+                  <div class="display">Vaccine Impact Modelling Consortium</div>
+                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Landing page titles.</div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.h1</code></td>
+                <td class="body-small">32 / 40px · <strong>700</strong> · <code>--heading</code></td>
+                <td>
+                  <div class="h1">Reporting Portal</div>
+                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Standard application page titles.</div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.h2</code></td>
+                <td class="body-small">24 / 32px · <strong>600</strong> · <code>--heading</code></td>
+                <td>
+                  <div class="h2">Burden estimates</div>
+                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Major section headings.</div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.h3</code></td>
+                <td class="body-small">20 / 28px · <strong>600</strong> · <code>--heading</code></td>
+                <td>
+                  <div class="h3">Measles, 2000–2030</div>
+                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Card titles, dialog headers, and sub-sections.</div>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.body</code></td>
+                <td class="body-small">16 / 24px · <strong>400</strong> · <code>--ink</code></td>
+                <td>
+                  <p class="body">Modelled estimates of deaths and DALYs averted by vaccination across 117 countries, including <em>stochastic uncertainty intervals</em> and <a href="#reporting-portal">published packet diagnostics</a>.</p>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.body-small</code></td>
+                <td class="body-small">14 / 20px · <strong>400</strong> · <code>--ink</code></td>
+                <td>
+                  <p class="body-small">Last run 21 October 2026 · Table cells, packet hashes, timestamps, and figure captions.</p>
+                </td>
+              </tr>
+              <tr>
+                <td><code>.label</code></td>
+                <td class="body-small">12 / 16px · <strong>600</strong> · +0.08em</td>
+                <td>
+                  <div class="label" style="color: var(--heading);">MODELLING GROUP</div>
+                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Eyebrows and table column headers only—echoing the uppercase wordmark. Never set full sentences in <code>.label</code>.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Spacing & Shape -->
+    <section class="ds-section" id="spacing-shape">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 04</span>
+          <h2 class="h1">Spacing Rhythm &amp; Corner Radii</h2>
+          <p class="body">
+            Layout spacing steps on a strict 4px scale, while border radii progress from crisp 4px inputs to full circular pills that echo the circles of the VIMC drop mark.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Spacing -->
+          <div class="card">
+            <span class="label eyebrow">4px Spatial Scale</span>
+            <h3 class="h2" style="margin-bottom: var(--space-4);">Spacing Tokens</h3>
+
+            <div class="space-row">
+              <code>--space-1</code>
+              <span class="body-small"><strong>4px</strong></span>
+              <div>
+                <div class="space-bar" style="width: var(--space-1);"></div>
+                <span class="body-small">Icon-to-label gap; tight inline spacing.</span>
+              </div>
+            </div>
+
+            <div class="space-row">
+              <code>--space-2</code>
+              <span class="body-small"><strong>8px</strong></span>
+              <div>
+                <div class="space-bar" style="width: var(--space-2);"></div>
+                <span class="body-small">Gap between related controls; vertical table cell padding.</span>
+              </div>
+            </div>
+
+            <div class="space-row">
+              <code>--space-4</code>
+              <span class="body-small"><strong>16px</strong></span>
+              <div>
+                <div class="space-bar" style="width: var(--space-4);"></div>
+                <span class="body-small">Button &amp; compact card horizontal padding; gap between form fields.</span>
+              </div>
+            </div>
+
+            <div class="space-row" style="border-bottom: none;">
+              <code>--space-8</code>
+              <span class="body-small"><strong>32px</strong></span>
+              <div>
+                <div class="space-bar" style="width: var(--space-8);"></div>
+                <span class="body-small">Section rhythm, major card padding, and multi-column grid gaps.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Radii -->
+          <div class="card">
+            <span class="label eyebrow">Corner Geometry</span>
+            <h3 class="h2" style="margin-bottom: var(--space-4);">Radius Tokens</h3>
+            <div class="grid-3">
+              <div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-sm);">4px</div>
+                <code>--radius-sm</code>
+                <p class="body-small" style="margin-top: var(--space-1);">Inputs, selects, tags, and standard buttons.</p>
+              </div>
+              <div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-md);">8px</div>
+                <code>--radius-md</code>
+                <p class="body-small" style="margin-top: var(--space-1);">Cards, callout panels, tables, and modal dialogs.</p>
+              </div>
+              <div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-full);">9999px</div>
+                <code>--radius-full</code>
+                <p class="body-small" style="margin-top: var(--space-1);">Filter pills and circular avatars echoing the logo circles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UI Components & Focus -->
+    <section class="ds-section" id="components">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 05</span>
+          <h2 class="h1">UI Components, Forms, Status &amp; Keyboard Focus</h2>
+          <p class="body">
+            Interactive controls maintain clear hierarchy—reserving <code>--accent</code> for the single primary action and active selection—and display a 2px solid <code>--focus-ring</code> offset by 2px of <code>--surface</code> on keyboard focus.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Buttons, Focus, Pills & Tags -->
+          <div class="card form-stack">
+            <div>
+              <span class="label eyebrow">Actions &amp; Hierarchy</span>
+              <h3 class="h2">Buttons &amp; Focus Ring</h3>
+              <p class="body-small" style="margin-top: var(--space-1);">
+                Press <kbd>Tab</kbd> across controls or inspect the persistent focus specimen below.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);">
+                <button class="btn btn-primary" type="button">Publish packet</button>
+                <button class="btn btn-secondary" type="button">Download CSV</button>
+                <button class="btn btn-secondary focus-demo" type="button">Keyboard focus (2px + 2px)</button>
+                <button class="btn btn-ghost" type="button">Reset filters</button>
+                <button class="btn btn-secondary" type="button" disabled>Archived</button>
+              </div>
+            </div>
+
+            <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <span class="label eyebrow">Selection (<code>--radius-full</code>)</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Scenario Filter Pills</h3>
+              <div class="pill-group" role="group" aria-label="Vaccination scenario selector">
+                <button type="button" class="pill scenario-pill" aria-pressed="true">Default vaccination</button>
+                <button type="button" class="pill scenario-pill" aria-pressed="false">No vaccination baseline</button>
+                <button type="button" class="pill scenario-pill" aria-pressed="false">IA2030 target</button>
+              </div>
+            </div>
+
+            <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <span class="label eyebrow">Metadata Badges (<code>--radius-sm</code>)</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Tags &amp; Congruent Status</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
+                <span class="tag">Stochastic · 200 runs</span>
+                <span class="tag tag-tint">Pinned touchstone</span>
+                <span class="tag tag-success">✓ Validated</span>
+                <span class="tag tag-warning">! Coverage updated</span>
+                <span class="tag tag-error">✕ Missing cohort</span>
+              </div>
+            </div>
+
+            <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+              <span class="label eyebrow">Modal Overlay (<code>--radius-md</code>)</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Confirmation Dialog</h3>
+              <p class="body-small" style="margin-bottom: var(--space-2);">
+                Demonstrates native keyboard trap, backdrop, focus ring, and single primary action.
+              </p>
+              <button class="btn btn-secondary btn-sm" type="button" id="open-dialog-card">Open packet release dialog</button>
+            </div>
+          </div>
+
+          <!-- Form Controls & Status Alerts -->
+          <div class="card form-stack">
+            <div>
+              <span class="label eyebrow">Data Entry (<code>--radius-sm</code>, <code>--space-4</code> gap)</span>
+              <h3 class="h2">Form Controls</h3>
+            </div>
+
+            <form class="form-stack" onsubmit="event.preventDefault();">
+              <div class="field">
+                <label class="field-label" for="modelling-group">Modelling group</label>
+                <select class="select" id="modelling-group">
+                  <option>Imperial College London — Measles Dynamic</option>
+                  <option>LSHTM — HPV Transmission (PRIME)</option>
+                  <option>PHE / UKHSA — Rubella Structured</option>
+                  <option>University of Notre Dame — Yellow Fever</option>
+                </select>
+                <span class="body-small field-hint">Select the consortium group submitting burden estimates.</span>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="packet-query">Packet identifier</label>
+                <input class="input" id="packet-query" type="text" value="20261021-143208-a8f39c12">
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="cohort-error-input">Target birth cohort range (validation example)</label>
+                <input class="input input-error" id="cohort-error-input" type="text" value="1995–2045" aria-invalid="true" aria-describedby="cohort-err">
+                <span class="body-small field-error-msg" id="cohort-err">
+                  <span aria-hidden="true">✕</span> Touchstone <code>202610gavi-4</code> requires cohorts within 2000–2030.
+                </span>
+              </div>
+
+              <fieldset style="border: none; padding: 0; margin: 0;" class="field">
+                <legend class="field-label" style="margin-bottom: var(--space-1);">Burden metrics included</legend>
+                <label class="choice-row body-small">
+                  <input type="checkbox" checked> Deaths averted (central &amp; stochastic)
+                </label>
+                <label class="choice-row body-small">
+                  <input type="checkbox" checked> DALYs averted (undiscounted)
+                </label>
+              </fieldset>
+            </form>
+
+            <!-- Congruent Status Alerts -->
+            <div class="alert alert-success">
+              <span class="alert-icon" aria-hidden="true">✓</span>
+              <div>
+                <div class="h3" style="font-size: 16px; line-height: 22px; color: var(--status-success);">Diagnostics passed</div>
+                <p class="body-small">All 200 stochastic trajectories match demographic denominators.</p>
+              </div>
+            </div>
+
+            <div class="alert alert-warning">
+              <span class="alert-icon" aria-hidden="true">!</span>
+              <div>
+                <div class="h3" style="font-size: 16px; line-height: 22px; color: var(--status-warning);">Pending WUENIC coverage revision</div>
+                <p class="body-small">Re-run scheduled when October coverage inputs are finalised.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Data Visualisation -->
+    <section class="ds-section" id="charts">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 06</span>
+          <h2 class="h1">Data Visualisation — Lightness-Ordered Blues &amp; Direct Labels</h2>
+          <p class="body">
+            Charts use the four logo blues ordered strictly by lightness—<code>logo-navy</code>, <code>logo-blue</code>, <code>logo-cyan</code>, <code>logo-sky</code>—so neighbouring series differ in luminance as well as hue. Every series is labelled directly rather than relying on colour alone.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Chart 1: Grouped/Horizontal Direct-Labelled Series -->
+          <figure class="card" style="margin: 0;">
+            <span class="label eyebrow">Figure 01 · Categorical Series</span>
+            <h3 class="h2">Modelled Deaths Averted by Disease (2000–2030)</h3>
+            <p class="body-small" style="margin-top: var(--space-1); margin-bottom: var(--space-4);">
+              Central estimates across 117 VIMC focus countries (millions of deaths averted). Neighbours step sequentially from darkest to palest logo blue.
+            </p>
+
+            <svg class="chart-svg" viewBox="0 0 500 250" role="img" aria-labelledby="chart1-title chart1-desc">
+              <title id="chart1-title">Bar chart of modelled deaths averted by disease, 2000 to 2030</title>
+              <desc id="chart1-desc">Measles: 56.4 million (logo-navy); Hepatitis B: 31.8 million (logo-blue); HPV: 19.2 million (logo-cyan); Yellow fever: 11.6 million (logo-sky).</desc>
+
+              <!-- Subtle gridlines -->
+              <line x1="130" y1="20" x2="130" y2="210" stroke="#203380" stroke-width="1.5"/>
+              <line x1="230" y1="20" x2="230" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+              <line x1="330" y1="20" x2="330" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+              <line x1="430" y1="20" x2="430" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+
+              <!-- Row 1: logo-navy -->
+              <text x="120" y="52" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Measles</text>
+              <rect x="130" y="32" width="282" height="30" rx="4" fill="#25327b"/>
+              <text x="420" y="52" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">56.4M</text>
+
+              <!-- Row 2: logo-blue -->
+              <text x="120" y="98" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Hepatitis B</text>
+              <rect x="130" y="78" width="159" height="30" rx="4" fill="#0e76bc"/>
+              <text x="297" y="98" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">31.8M</text>
+
+              <!-- Row 3: logo-cyan -->
+              <text x="120" y="144" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">HPV</text>
+              <rect x="130" y="124" width="96" height="30" rx="4" fill="#00aeef"/>
+              <text x="234" y="144" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">19.2M</text>
+
+              <!-- Row 4: logo-sky (paired with thin navy stroke only for crispness, direct label in black) -->
+              <text x="120" y="190" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Yellow fever</text>
+              <rect x="130" y="170" width="58" height="30" rx="4" fill="#aae0fa"/>
+              <text x="196" y="190" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">11.6M</text>
+
+              <!-- Axis labels -->
+              <text x="130" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">0M</text>
+              <text x="230" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">20M</text>
+              <text x="330" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">40M</text>
+              <text x="430" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">60M</text>
+            </svg>
+            <figcaption class="body-small" style="margin-top: var(--space-2); color: var(--ink-muted);">
+              Series order: <code>--logo-navy</code> → <code>--logo-blue</code> → <code>--logo-cyan</code> → <code>--logo-sky</code>.
+            </figcaption>
+          </figure>
+
+          <!-- Chart 2: Trajectory + Stacked Band with Direct End-of-Line Labels -->
+          <figure class="card" style="margin: 0;">
+            <span class="label eyebrow">Figure 02 · Scenario Trajectories</span>
+            <h3 class="h2">Cumulative DALYs Averted (Millions)</h3>
+            <p class="body-small" style="margin-top: var(--space-1); margin-bottom: var(--space-4);">
+              Direct end-of-line labels and distinct stroke markers ensure scenarios remain legible without relying on colour alone.
+            </p>
+
+            <svg class="chart-svg" viewBox="0 0 520 250" role="img" aria-labelledby="chart2-title chart2-desc">
+              <title id="chart2-title">Cumulative DALYs averted from 2000 to 2030 across three scenarios</title>
+              <desc id="chart2-desc">IA2030 accelerated reaches 3,420M (with 95% uncertainty band in logo-sky); Default routine + SIA reaches 2,890M; Routine MCV1 only reaches 1,940M.</desc>
+
+              <!-- Grid -->
+              <line x1="48" y1="30" x2="345" y2="30" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+              <line x1="48" y1="85" x2="345" y2="85" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+              <line x1="48" y1="140" x2="345" y2="140" stroke="#c8d1e6" stroke-dasharray="3 3"/>
+              <line x1="48" y1="195" x2="345" y2="195" stroke="#203380" stroke-width="1.5"/>
+
+              <!-- Y-axis ticks -->
+              <text x="40" y="34" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">3.5B</text>
+              <text x="40" y="89" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2.4B</text>
+              <text x="40" y="144" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">1.2B</text>
+              <text x="40" y="199" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">0</text>
+
+              <!-- 95% Uncertainty ribbon in logo-sky -->
+              <polygon points="48,195 147,150 246,88 345,22 345,52 246,110 147,164 48,195" fill="#aae0fa" opacity="0.85"/>
+
+              <!-- Line 1 (Highest): logo-navy -->
+              <polyline fill="none" stroke="#25327b" stroke-width="3" points="48,195 147,157 246,98 345,36"/>
+              <circle cx="345" cy="36" r="4.5" fill="#25327b"/>
+              <text x="355" y="34" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#203380">IA2030 target (3.42B)</text>
+              <text x="355" y="49" font-family="Montserrat, sans-serif" font-size="11" fill="#000000">Band: 95% CrI (logo-sky)</text>
+
+              <!-- Line 2 (Middle): logo-blue -->
+              <polyline fill="none" stroke="#0e76bc" stroke-width="3" stroke-dasharray="7 4" points="48,195 147,162 246,115 345,68"/>
+              <rect x="341" y="64" width="8" height="8" fill="#0e76bc"/>
+              <text x="355" y="73" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#000000">Default + SIA (2.89B)</text>
+
+              <!-- Line 3 (Lower): logo-cyan -->
+              <polyline fill="none" stroke="#00aeef" stroke-width="3" points="48,195 147,172 246,142 345,112"/>
+              <polygon points="345,106 350,116 340,116" fill="#00aeef"/>
+              <text x="355" y="116" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#000000">Routine only (1.94B)</text>
+
+              <!-- X-axis years -->
+              <text x="48" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2000</text>
+              <text x="147" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2010</text>
+              <text x="246" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2020</text>
+              <text x="345" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2030</text>
+            </svg>
+            <figcaption class="body-small" style="margin-top: var(--space-2); color: var(--ink-muted);">
+              <code>--logo-sky</code> shades the 95% credible interval behind <code>--logo-navy</code>, <code>--logo-blue</code>, and <code>--logo-cyan</code>.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. End-to-End Application Demo: Reporting Portal -->
+    <section class="ds-section" id="reporting-portal" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header">
+          <span class="label eyebrow">Section 07 · Integrated Application Preview</span>
+          <h2 class="h1">Reporting Portal — Live Interactive Composition</h2>
+          <p class="body">
+            Putting every token together in a realistic <strong>Reporting Portal</strong> packet workspace: white logo header, pill disease filters, KPI cards, a <code>--surface-tint</code> callout, and a packet table where clicking or pinning a row highlights it with <code>--surface-tint</code>.
+          </p>
+        </div>
+
+        <div class="portal-shell">
+          <!-- Embedded Portal Header (white surface for logo) -->
+          <div class="portal-topbar">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: 36px; width: auto; object-fit: contain;">
+              <span class="brand-divider" aria-hidden="true"></span>
+              <span class="h3">Reporting Portal</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-2);">
+              <button class="btn btn-secondary btn-sm" type="button" id="toggle-highlight-btn">Toggle pinned row highlight</button>
+              <button class="btn btn-primary btn-sm" type="button" id="open-dialog-portal">Publish packet</button>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="portal-toolbar">
+            <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+              <span class="label" style="color: var(--heading); margin-right: var(--space-1);">Disease</span>
+              <button type="button" class="pill disease-filter" data-disease="all" aria-pressed="true">All (5)</button>
+              <button type="button" class="pill disease-filter" data-disease="Measles" aria-pressed="false">Measles</button>
+              <button type="button" class="pill disease-filter" data-disease="HPV" aria-pressed="false">HPV</button>
+              <button type="button" class="pill disease-filter" data-disease="Hepatitis B" aria-pressed="false">Hepatitis B</button>
+              <button type="button" class="pill disease-filter" data-disease="Yellow fever" aria-pressed="false">Yellow fever</button>
+            </div>
+            <div class="body-small" id="portal-count" aria-live="polite">
+              Showing <strong>5</strong> of 5 packets
+            </div>
+          </div>
+
+          <div class="portal-body">
+            <!-- KPI Row -->
+            <div class="grid-4">
+              <div class="card-compact">
+                <div class="label" style="color: var(--heading);">Deaths Averted</div>
+                <div class="kpi-value">119.0M</div>
+                <div class="body-small">Central estimate, 2000–2030</div>
+              </div>
+              <div class="card-compact">
+                <div class="label" style="color: var(--heading);">DALYs Averted</div>
+                <div class="kpi-value">3.42B</div>
+                <div class="body-small">Undiscounted across cohorts</div>
+              </div>
+              <div class="card-compact">
+                <div class="label" style="color: var(--heading);">Countries Modelled</div>
+                <div class="kpi-value">117</div>
+                <div class="body-small">Including 73 Gavi-supported</div>
+              </div>
+              <div class="card-compact">
+                <div class="label" style="color: var(--heading);">Active Groups</div>
+                <div class="kpi-value">21</div>
+                <div class="body-small">2–3 independent models / pathogen</div>
+              </div>
+            </div>
+
+            <!-- Surface-tint Callout -->
+            <div class="callout-tint on-tint">
+              <span class="label">Pinned Synthesis Packet</span>
+              <p class="body" style="margin-top: var(--space-1);">
+                Packet <a href="#packet-row-pinned"><code>20261021-143208-a8f39c12</code></a> (Measles, 2000–2030) is currently pinned as the canonical summary for the <a href="#reporting-portal">October 2026 Gavi Board report</a>. Click any table row below to inspect its highlight state.
+              </p>
+            </div>
+
+            <!-- Packet Table -->
+            <div class="spec-table-wrap">
+              <table aria-label="Burden estimate packets">
+                <thead>
+                  <tr>
+                    <th class="label">Packet ID</th>
+                    <th class="label">Disease</th>
+                    <th class="label">Modelling Group</th>
+                    <th class="label">Deaths Averted</th>
+                    <th class="label">Last Run</th>
+                    <th class="label">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="packet-tbody">
+                  <tr id="packet-row-pinned" class="packet-row row-highlighted" data-disease="Measles" tabindex="0">
+                    <td class="body-small"><a href="#packet-row-pinned">20261021-143208-a8f39c12</a></td>
+                    <td class="body-small"><strong>Measles</strong> (2000–2030)</td>
+                    <td class="body-small">LSHTM — DynaMICE</td>
+                    <td class="body-small"><strong>56.4M</strong> (48.1–63.9M)</td>
+                    <td class="body-small">21 October 2026</td>
+                    <td class="body-small"><span class="tag tag-tint">Pinned baseline</span></td>
+                  </tr>
+                  <tr class="packet-row" data-disease="Measles" tabindex="0">
+                    <td class="body-small"><a href="#reporting-portal">20261020-091544-c41d09e1</a></td>
+                    <td class="body-small"><strong>Measles</strong> (2000–2030)</td>
+                    <td class="body-small">Penn State — Ferrari Group</td>
+                    <td class="body-small"><strong>54.9M</strong> (46.8–61.2M)</td>
+                    <td class="body-small">20 October 2026</td>
+                    <td class="body-small"><span class="tag tag-success">✓ Validated</span></td>
+                  </tr>
+                  <tr class="packet-row" data-disease="Hepatitis B" tabindex="0">
+                    <td class="body-small"><a href="#reporting-portal">20261019-174012-77b204fa</a></td>
+                    <td class="body-small"><strong>Hepatitis B</strong> (2000–2030)</td>
+                    <td class="body-small">Imperial College London</td>
+                    <td class="body-small"><strong>31.8M</strong> (27.4–35.6M)</td>
+                    <td class="body-small">19 October 2026</td>
+                    <td class="body-small"><span class="tag tag-success">✓ Validated</span></td>
+                  </tr>
+                  <tr class="packet-row" data-disease="HPV" tabindex="0">
+                    <td class="body-small"><a href="#reporting-portal">20261018-112233-5e90ab34</a></td>
+                    <td class="body-small"><strong>HPV</strong> (2000–2030)</td>
+                    <td class="body-small">Harvard — Campos / Goldie</td>
+                    <td class="body-small"><strong>19.2M</strong> (16.5–22.1M)</td>
+                    <td class="body-small">18 October 2026</td>
+                    <td class="body-small"><span class="tag tag-warning">! Review coverage</span></td>
+                  </tr>
+                  <tr class="packet-row" data-disease="Yellow fever" tabindex="0">
+                    <td class="body-small"><a href="#reporting-portal">20261016-083019-19dc88a0</a></td>
+                    <td class="body-small"><strong>Yellow fever</strong> (2000–2030)</td>
+                    <td class="body-small">University of Notre Dame</td>
+                    <td class="body-small"><strong>11.6M</strong> (8.9–14.8M)</td>
+                    <td class="body-small">16 October 2026</td>
+                    <td class="body-small"><span class="tag tag-success">✓ Validated</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sample Dialog (radius-md, focus-ring, single primary action) -->
+  <dialog class="vimc-dialog" id="packet-dialog" aria-labelledby="dialog-title">
+    <span class="label eyebrow">Reporting Portal · Packet Release</span>
+    <h2 class="h2" id="dialog-title">Publish burden packet to consortium?</h2>
+    <p class="body" style="margin-top: var(--space-2);">
+      Publishing <code>20261021-143208-a8f39c12</code> makes central and stochastic Measles estimates visible to all authorised VIMC partners.
+    </p>
+    <div class="callout-tint on-tint" style="margin-top: var(--space-4); padding: var(--space-4);">
+      <div class="body-small">
+        <strong>Checksums verified:</strong> 200 stochastic runs · 117 countries · Touchstone <code>202610gavi-4</code>.
+      </div>
+    </div>
+    <form method="dialog" style="display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-8);">
+      <button class="btn btn-secondary" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-primary" value="publish" type="submit">Confirm &amp; publish</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: 32px; width: auto; object-fit: contain;">
+        <span class="body-small">Vaccine Impact Modelling Consortium · Design System Sample Page</span>
+      </div>
+      <div class="body-small">
+        Typeface: Montserrat (SIL Open Font License, <a href="fonts/OFL.txt">OFL.txt</a>) · Tokens: <a href="tokens.css">tokens.css</a> &amp; <a href="tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scenario pills toggle (Section 5)
+    const scenarioPills = document.querySelectorAll('.scenario-pill');
+    scenarioPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        scenarioPills.forEach((p) => p.setAttribute('aria-pressed', 'false'));
+        pill.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // Reporting Portal disease filter pills (Section 7)
+    const filterButtons = document.querySelectorAll('.disease-filter');
+    const packetRows = document.querySelectorAll('.packet-row');
+    const portalCount = document.getElementById('portal-count');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.disease;
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+        let visible = 0;
+        packetRows.forEach((row) => {
+          const match = selected === 'all' || row.dataset.disease === selected;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        portalCount.innerHTML = `Showing <strong>${visible}</strong> of ${packetRows.length} packets`;
+      });
+    });
+
+    // Row selection / surface-tint highlight toggle
+    packetRows.forEach((row) => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        row.classList.toggle('row-highlighted');
+      });
+      row.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          if (e.target.closest('a')) return;
+          e.preventDefault();
+          row.classList.toggle('row-highlighted');
+        }
+      });
+    });
+
+    const toggleHighlightBtn = document.getElementById('toggle-highlight-btn');
+    const pinnedRow = document.getElementById('packet-row-pinned');
+    toggleHighlightBtn.addEventListener('click', () => {
+      pinnedRow.classList.toggle('row-highlighted');
+    });
+
+    // Dialog open handlers
+    const dialog = document.getElementById('packet-dialog');
+    ['open-dialog-hero', 'open-dialog-card', 'open-dialog-portal'].forEach((id) => {
+      const trigger = document.getElementById(id);
+      if (trigger && dialog && typeof dialog.showModal === 'function') {
+        trigger.addEventListener('click', () => dialog.showModal());
+      }
+    });
+  </script>
+</body>
+</html>
