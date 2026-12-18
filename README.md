@@ -2,7 +2,7 @@
 
 The visual identity of the Vaccine Impact Modelling Consortium (VIMC), for its web tools.
 
-The specification was mostly written by Claude, based on VIMC assets (the Dropbox folder containing logos, fonts favicons, brand colours).
+The specification was mostly written by Claude, based on VIMC assets (the Dropbox folders containing logos, fonts favicons, brand colours).
 
 The demo.html was generated based on the specification, by Gemini 4 Carbon.
 
