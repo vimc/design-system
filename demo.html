@@ -22,12 +22,19 @@
       --surface-muted: #f4f7fc;
       --ink-muted: #3b4668; /* 9.2:1 on white */
 
-      --status-success: #0d6848; /* 6.8:1 on white */
+      /* Softened tag borders maintaining WCAG 2.1 AA >= 3.0:1 non-text contrast */
+      --tag-border: #7886ad;          /* 3.61:1 on white */
+      --tag-tint-border: #5970a8;     /* 3.42:1 on surface-tint (#aae0fa), 4.87:1 on white */
+
+      --status-success: #0d6848;      /* 6.8:1 on white, 6.0:1 on success-bg */
       --status-success-bg: #e6f5ef;
-      --status-warning: #7a4b00; /* 7.0:1 on white */
+      --status-success-border: #51937a; /* 3.58:1 on white, 3.18:1 on success-bg */
+      --status-warning: #7a4b00;      /* 7.4:1 on white, 6.8:1 on warning-bg */
       --status-warning-bg: #fef4e2;
-      --status-error: #a61b2b; /* 6.7:1 on white */
+      --status-warning-border: #a37b3a; /* 3.83:1 on white, 3.51:1 on warning-bg */
+      --status-error: #a61b2b;        /* 7.5:1 on white, 6.5:1 on error-bg */
       --status-error-bg: #fdebec;
+      --status-error-border: #c4626d; /* 3.93:1 on white, 3.42:1 on error-bg */
     }
 
     *, *::before, *::after {
@@ -128,45 +135,60 @@
     }
 
     .header-inner {
+      --logo-h: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-4);
-      padding: var(--space-4) 0;
+      padding: 14px 0 20px;
       flex-wrap: wrap;
     }
 
+    /*
+     * In vimc-logo-landscape.png (5609 × 1762), the two-line wordmark spans
+     * 39.33%..86.32% of the image height (height = 47%, centre = 62.83%).
+     * Shifting adjacent flex items by margin-top: calc(var(--logo-h) * 0.256)
+     * centres both the divider and title text directly on the wordmark's axis.
+     */
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: calc(var(--space-4) + var(--space-1));
       text-decoration: none;
     }
 
     .brand-lockup img {
-      height: 44px;
+      height: var(--logo-h);
       width: auto;
       display: block;
       object-fit: contain;
     }
 
     .brand-divider {
-      width: 1px;
-      height: 32px;
+      width: 1.5px;
+      height: calc(var(--logo-h) * 0.47);
+      margin-top: calc(var(--logo-h) * 0.256);
       background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark-aligned {
+      margin-top: calc(var(--logo-h) * 0.256);
     }
 
     .portal-title {
       color: var(--heading);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 18px;
       line-height: 20px;
+      margin-top: 2px;
     }
 
     .header-meta {
       display: flex;
       align-items: center;
       gap: var(--space-4);
+      margin-top: calc(var(--logo-h) * 0.256);
     }
 
     /* Mark used alone inside a circular avatar on white surface */
@@ -266,12 +288,12 @@
       margin-top: var(--space-8);
     }
 
-    /* Surface-tint callout */
+    /* Surface-tint callout: radius-sm (4px) on left matches 4px border-left so inner edge stays straight, with radius-md on right */
     .callout-tint {
       background: var(--surface-tint);
       color: var(--ink);
       border-left: 4px solid var(--vimc-navy);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
       padding: var(--space-4) var(--space-8);
     }
 
@@ -284,7 +306,7 @@
     .ds-section {
       padding: calc(var(--space-8) * 1.5) 0;
       border-bottom: 1px solid var(--border-subtle);
-      scroll-margin-top: 132px;
+      scroll-margin-top: 168px;
     }
 
     .section-header {
@@ -363,7 +385,7 @@
     .logo-stage img.landscape-specimen {
       max-width: 100%;
       height: auto;
-      max-height: 84px;
+      max-height: 96px;
       object-fit: contain;
     }
 
@@ -437,7 +459,7 @@
       align-items: flex-start;
       gap: var(--space-2);
       padding: var(--space-2) var(--space-4);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
     }
 
     .rule-do {
@@ -707,7 +729,7 @@
       font-weight: 600;
       padding: var(--space-1) var(--space-2);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--vimc-navy);
+      border: 1px solid var(--tag-border);
       color: var(--heading);
       background: var(--surface);
       white-space: nowrap;
@@ -716,26 +738,34 @@
     .tag-tint {
       background: var(--surface-tint);
       color: var(--heading);
-      border-color: var(--vimc-navy);
+      border-color: var(--tag-tint-border);
     }
 
     .tag-success {
       background: var(--status-success-bg);
       color: var(--status-success);
-      border-color: var(--status-success);
+      border-color: var(--status-success-border);
     }
 
     .tag-warning {
       background: var(--status-warning-bg);
       color: var(--status-warning);
-      border-color: var(--status-warning);
+      border-color: var(--status-warning-border);
     }
 
     .tag-error {
       background: var(--status-error-bg);
       color: var(--status-error);
-      border-color: var(--status-error);
+      border-color: var(--status-error-border);
     }
+
+    /* Keep >= 3.0:1 non-text border contrast when a row is highlighted with surface-tint (#aae0fa) */
+    tr.row-highlighted .tag:not(.tag-tint) {
+      border-color: var(--tag-tint-border);
+    }
+    tr.row-highlighted .tag-success { border-color: #43856c; }
+    tr.row-highlighted .tag-warning { border-color: #8e6828; }
+    tr.row-highlighted .tag-error { border-color: #af4d58; }
 
     /* Forms */
     .form-stack {
@@ -803,9 +833,9 @@
       margin: 0;
     }
 
-    /* Status Alerts */
+    /* Status Alerts: radius-sm on 4px border-left keeps inner edge straight, radius-md on right */
     .alert {
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
       padding: var(--space-4);
       display: flex;
       align-items: flex-start;
@@ -854,9 +884,10 @@
     }
 
     .portal-topbar {
+      --logo-h: 60px;
       background: var(--surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: var(--space-4) var(--space-8);
+      padding: 12px var(--space-8) 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -934,10 +965,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-lockup">
-        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" width="216" height="68">
+        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" width="229" height="72">
         <span class="brand-divider" aria-hidden="true"></span>
-        <div>
-          <div class="label" style="color: var(--heading);">Design System v1</div>
+        <div class="brand-wordmark-aligned">
+          <div class="label" style="color: var(--heading); line-height: 14px;">Design System v1</div>
           <div class="portal-title">Web Tools &amp; Reporting Portal</div>
         </div>
       </div>
@@ -1407,7 +1438,7 @@
               <div>
                 <div class="radius-demo-box" style="border-radius: var(--radius-md);">8px</div>
                 <code>--radius-md</code>
-                <p class="body-small" style="margin-top: var(--space-1);">Cards, callout panels, tables, and modal dialogs.</p>
+                <p class="body-small" style="margin-top: var(--space-1);">Cards, panels, tables, and dialogs (use <code>--radius-sm</code> on the left corners when paired with a 4px <code>border-left</code>).</p>
               </div>
               <div>
                 <div class="radius-demo-box" style="border-radius: var(--radius-full);">9999px</div>
@@ -1677,12 +1708,12 @@
         <div class="portal-shell">
           <!-- Embedded Portal Header (white surface for logo) -->
           <div class="portal-topbar">
-            <div style="display: flex; align-items: center; gap: var(--space-4);">
-              <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: 36px; width: auto; object-fit: contain;">
+            <div class="brand-lockup">
+              <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: var(--logo-h); width: auto; object-fit: contain;">
               <span class="brand-divider" aria-hidden="true"></span>
-              <span class="h3">Reporting Portal</span>
+              <span class="h2 brand-wordmark-aligned">Reporting Portal</span>
             </div>
-            <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <div class="brand-wordmark-aligned" style="display: flex; align-items: center; gap: var(--space-2);">
               <button class="btn btn-secondary btn-sm" type="button" id="toggle-highlight-btn">Toggle pinned row highlight</button>
               <button class="btn btn-primary btn-sm" type="button" id="open-dialog-portal">Publish packet</button>
             </div>
@@ -1818,12 +1849,12 @@
   </dialog>
 
   <footer class="site-footer" style="border-top: 1px solid var(--border-subtle);">
-    <div class="container footer-inner">
-      <div style="display: flex; align-items: center; gap: var(--space-4);">
-        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: 32px; width: auto; object-fit: contain;">
-        <span class="body-small">Vaccine Impact Modelling Consortium · Design System Sample Page</span>
+    <div class="container footer-inner" style="--logo-h: 56px;">
+      <div class="brand-lockup">
+        <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: var(--logo-h); width: auto; object-fit: contain;">
+        <span class="body-small brand-wordmark-aligned">Vaccine Impact Modelling Consortium · Design System Sample Page</span>
       </div>
-      <div class="body-small">
+      <div class="body-small brand-wordmark-aligned">
         Typeface: Montserrat (SIL Open Font License, <a href="fonts/OFL.txt">OFL.txt</a>) · Tokens: <a href="tokens.css">tokens.css</a> &amp; <a href="tokens.json">tokens.json</a>
       </div>
     </div>
