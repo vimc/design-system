@@ -10,31 +10,25 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
   <link rel="stylesheet" href="tokens.css">
   <style>
-    /*
-     * Congruent neutral & status extensions
-     * As noted in README.md, the brand board defines no greys or status colours;
-     * web tools should define self-consistent, WCAG AA-compliant greys and status
-     * colours congruent with vimc-navy (#203380) and vimc-blue (#0077c2).
-     */
+    /* Page-level neutral & status tokens */
     :root {
       --border-subtle: #c8d1e6;
       --border-strong: #6b789c;
       --surface-muted: #f4f7fc;
-      --ink-muted: #3b4668; /* 9.2:1 on white */
+      --ink-muted: #3b4668;
 
-      /* Softened tag borders maintaining WCAG 2.1 AA >= 3.0:1 non-text contrast */
-      --tag-border: #7886ad;          /* 3.61:1 on white */
-      --tag-tint-border: #5970a8;     /* 3.42:1 on surface-tint (#aae0fa), 4.87:1 on white */
+      --tag-border: #7886ad;
+      --tag-tint-border: #5970a8;
 
-      --status-success: #0d6848;      /* 6.8:1 on white, 6.0:1 on success-bg */
+      --status-success: #0d6848;
       --status-success-bg: #e6f5ef;
-      --status-success-border: #51937a; /* 3.58:1 on white, 3.18:1 on success-bg */
-      --status-warning: #7a4b00;      /* 7.4:1 on white, 6.8:1 on warning-bg */
+      --status-success-border: #51937a;
+      --status-warning: #7a4b00;
       --status-warning-bg: #fef4e2;
-      --status-warning-border: #a37b3a; /* 3.83:1 on white, 3.51:1 on warning-bg */
-      --status-error: #a61b2b;        /* 7.5:1 on white, 6.5:1 on error-bg */
+      --status-warning-border: #a37b3a;
+      --status-error: #a61b2b;
       --status-error-bg: #fdebec;
-      --status-error-border: #c4626d; /* 3.93:1 on white, 3.42:1 on error-bg */
+      --status-error-border: #c4626d;
     }
 
     *, *::before, *::after {
@@ -56,7 +50,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Typography colour defaults aligned with tokens.json */
     h1, h2, h3, h4, .display, .h1, .h2, .h3 {
       color: var(--heading);
       margin: 0;
@@ -66,7 +59,6 @@
       margin: 0;
     }
 
-    /* Links: underlined so they are never distinguished by colour alone */
     a {
       color: var(--link);
       text-decoration: underline;
@@ -78,19 +70,16 @@
       color: var(--heading);
     }
 
-    /* On surface-tint, vimc-blue is 3.3:1; use heading (8.0:1) or ink (14.8:1) */
     .on-tint a {
       color: var(--heading);
     }
 
-    /* Keyboard focus: 2px solid focus-ring (navy) offset by 2px of surface */
     :focus-visible,
     .focus-demo {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
     }
 
-    /* Skip link */
     .skip-link {
       position: absolute;
       left: var(--space-4);
@@ -108,7 +97,6 @@
       top: var(--space-4);
     }
 
-    /* Layout shell */
     .container {
       max-width: 1180px;
       margin: 0 auto;
@@ -125,7 +113,6 @@
       }
     }
 
-    /* Site Header: Logo strictly on white (surface) */
     .site-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border-subtle);
@@ -144,12 +131,6 @@
       flex-wrap: wrap;
     }
 
-    /*
-     * In vimc-logo-landscape.png (5609 × 1762), the two-line wordmark spans
-     * 39.33%..86.32% of the image height (height = 47%, centre = 62.83%).
-     * Shifting adjacent flex items by margin-top: calc(var(--logo-h) * 0.256)
-     * centres both the divider and title text directly on the wordmark's axis.
-     */
     .brand-lockup {
       display: flex;
       align-items: center;
@@ -190,7 +171,6 @@
       gap: var(--space-4);
     }
 
-    /* Mark used alone inside a circular avatar on white surface */
     .avatar-circle {
       width: 40px;
       height: 40px;
@@ -211,7 +191,6 @@
       display: block;
     }
 
-    /* Navy header/section bar (contains no logo; white text on vimc-navy = 11.4:1) */
     .navy-nav-bar {
       background: var(--vimc-navy);
       color: var(--white);
@@ -287,7 +266,6 @@
       margin-top: var(--space-8);
     }
 
-    /* Surface-tint callout: radius-sm (4px) on left matches 4px border-left so inner edge stays straight, with radius-md on right */
     .callout-tint {
       background: var(--surface-tint);
       color: var(--ink);
@@ -373,8 +351,8 @@
       background: var(--surface);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
-      padding: var(--space-8);
-      min-height: 180px;
+      padding: var(--space-4) var(--space-8);
+      height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -442,50 +420,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    /* Do / Don't rules */
-    .rule-list {
-      list-style: none;
-      padding: 0;
-      margin: var(--space-4) 0 0;
-      display: grid;
-      gap: var(--space-2);
-    }
-
-    .rule-item {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-2);
-      padding: var(--space-2) var(--space-4);
-      border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
-    }
-
-    .rule-do {
-      background: var(--status-success-bg);
-      border-left: 4px solid var(--status-success);
-    }
-
-    .rule-dont {
-      background: var(--status-error-bg);
-      border-left: 4px solid var(--status-error);
-    }
-
-    .rule-badge {
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      flex-shrink: 0;
-      min-width: 48px;
-    }
-
-    .rule-do .rule-badge {
-      color: var(--status-success);
-    }
-
-    .rule-dont .rule-badge {
-      color: var(--status-error);
     }
 
     /* Colour Swatches */
@@ -598,10 +532,10 @@
     /* Spacing & Radius Visualisers */
     .space-row {
       display: grid;
-      grid-template-columns: 130px 90px 1fr;
+      grid-template-columns: 140px 80px 1fr;
       align-items: center;
       gap: var(--space-4);
-      padding: var(--space-2) 0;
+      padding: var(--space-4) 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -758,7 +692,6 @@
       border-color: var(--status-error-border);
     }
 
-    /* Keep >= 3.0:1 non-text border contrast when a row is highlighted with surface-tint (#aae0fa) */
     tr.row-highlighted .tag:not(.tag-tint) {
       border-color: var(--tag-tint-border);
     }
@@ -832,7 +765,6 @@
       margin: 0;
     }
 
-    /* Status Alerts: radius-sm on 4px border-left keeps inner edge straight, radius-md on right */
     .alert {
       border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
       padding: var(--space-4);
@@ -960,7 +892,6 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Header: Logo sits strictly on white (surface) -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-lockup">
@@ -968,26 +899,25 @@
         <span class="brand-divider" aria-hidden="true"></span>
         <div class="brand-wordmark-aligned">
           <div class="label" style="color: var(--heading); line-height: 14px;">Design System v1</div>
-          <div class="portal-title">Web Tools &amp; Reporting Portal</div>
+          <div class="portal-title">Visual &amp; Interactive Specimens</div>
         </div>
       </div>
       <div class="header-meta">
         <span class="body-small">Touchstone: <code>202610gavi-4</code></span>
-        <span class="avatar-circle" title="VIMC mark inside a circular avatar on white surface">
+        <span class="avatar-circle">
           <img src="assets/Logos/vimc-mark.png" alt="VIMC logo">
         </span>
       </div>
     </div>
 
-    <!-- Navy navigation bar (no logo placed on navy) -->
     <nav class="navy-nav-bar" aria-label="Design system sections">
       <div class="container">
         <ul class="section-nav">
-          <li><a href="#identity">1. Identity &amp; Logos</a></li>
-          <li><a href="#colour">2. Colour &amp; Contrast</a></li>
+          <li><a href="#identity">1. Logos &amp; Icons</a></li>
+          <li><a href="#colour">2. Colour</a></li>
           <li><a href="#typography">3. Typography</a></li>
           <li><a href="#spacing-shape">4. Spacing &amp; Shape</a></li>
-          <li><a href="#components">5. Components &amp; Focus</a></li>
+          <li><a href="#components">5. Components</a></li>
           <li><a href="#charts">6. Charts</a></li>
           <li><a href="#reporting-portal">7. Reporting Portal</a></li>
         </ul>
@@ -1000,207 +930,170 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="label eyebrow">Visual Identity &amp; Interface Foundations</span>
+          <span class="label eyebrow">Specimen Showcase</span>
           <h1 class="display">Vaccine Impact Modelling Consortium</h1>
           <p class="body hero-copy">
-            This living reference demonstrates every aspect of the <strong>VIMC</strong> design system for scientific web applications such as the <strong>Reporting Portal</strong>. Built directly from <code>tokens.css</code> and <code>tokens.json</code>, it showcases official brand colours, Montserrat variable typography, 4px spatial rhythm, WCAG AA accessibility, direct-labelled chart palettes, and interactive interface patterns.
+            Live specimens of the <strong>VIMC</strong> visual system and <strong>Reporting Portal</strong> components rendered from <a href="tokens.css"><code>tokens.css</code></a> and <a href="tokens.json"><code>tokens.json</code></a>. For usage rules and guidelines, refer to <a href="README.md"><code>README.md</code></a>.
           </p>
           <div class="action-row">
-            <!-- One primary accent action in this group -->
-            <a class="btn btn-primary" href="#reporting-portal">Explore Reporting Portal demo</a>
-            <button class="btn btn-secondary" type="button" id="open-dialog-hero">Open sample packet dialog</button>
-            <a href="#colour">View WCAG AA token pairings</a>
+            <a class="btn btn-primary" href="#reporting-portal">Explore Reporting Portal</a>
+            <button class="btn btn-secondary" type="button" id="open-dialog-hero">Open sample dialog</button>
+            <a href="#colour">Jump to colour tokens</a>
           </div>
         </div>
 
-        <aside class="callout-tint on-tint" aria-labelledby="naming-callout-heading">
-          <div class="label" style="margin-bottom: var(--space-1);">Editorial &amp; Naming Standard</div>
-          <h2 class="h3" id="naming-callout-heading">Core conventions at a glance</h2>
+        <aside class="callout-tint on-tint" aria-labelledby="synthesis-callout-heading">
+          <div class="label" style="margin-bottom: var(--space-1);">Consortium Synthesis · 2026</div>
+          <h2 class="h3" id="synthesis-callout-heading">Touchstone 202610gavi-4 active</h2>
           <p class="body" style="margin-top: var(--space-2);">
-            Write <strong>Vaccine Impact Modelling Consortium</strong> in full on first use with British spelling (<em>Modelling</em>, not <em>Modeling</em>), then shorten to <strong>VIMC</strong>. Our Packit instance is called the <a href="#reporting-portal">Reporting Portal</a>.
+            Central and stochastic burden estimates from 21 <strong>VIMC</strong> modelling groups across 117 countries are available in the <a href="#reporting-portal">Reporting Portal</a>.
           </p>
           <p class="body-small" style="margin-top: var(--space-4);">
-            Surface token: <code>--surface-tint</code> (<code>#aae0fa</code>) paired with <code>--heading</code> (8.0:1) and <code>--ink</code> (14.8:1).
+            Updated 21 October 2026 · Cohorts 2000–2030
           </p>
         </aside>
       </div>
     </section>
 
-    <!-- 1. Identity & Logos -->
+    <!-- 1. Logos & Icons -->
     <section class="ds-section" id="identity">
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 01</span>
-          <h2 class="h1">Logo Lockups, Mark &amp; Favicons</h2>
-          <p class="body">
-            All VIMC logos are full-colour raster masters placed exclusively on <code>white</code> / <code>--surface</code>, always carrying the alt text <code>"VIMC logo"</code>, and never stretched, recoloured, or given visual effects.
-          </p>
+          <h2 class="h1">Logos, Mark &amp; Favicons</h2>
         </div>
 
         <div class="grid-3">
-          <!-- Landscape -->
           <article class="card-compact">
             <div class="logo-stage">
               <img class="landscape-specimen" src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo">
             </div>
-            <span class="label" style="color: var(--heading);">Primary Lockup</span>
-            <h3 class="h3" style="margin-top: var(--space-1);">Landscape Logo</h3>
+            <span class="label" style="color: var(--heading);">Landscape</span>
+            <h3 class="h3" style="margin-top: var(--space-1);">Landscape Lockup</h3>
             <p class="body-small" style="margin-top: var(--space-2);">
-              <code>assets/Logos/vimc-logo-landscape.png</code> (5609 × 1762 px). Use whenever the full two-line wordmark fits comfortably on a white surface.
+              <code>assets/Logos/vimc-logo-landscape.png</code> · 5609 × 1762 px
             </p>
           </article>
 
-          <!-- Portrait -->
           <article class="card-compact">
             <div class="logo-stage">
               <img class="portrait-specimen" src="assets/Logos/vimc-logo-portrait.png" alt="VIMC logo">
             </div>
-            <span class="label" style="color: var(--heading);">Vertical Lockup</span>
-            <h3 class="h3" style="margin-top: var(--space-1);">Portrait Logo</h3>
+            <span class="label" style="color: var(--heading);">Portrait</span>
+            <h3 class="h3" style="margin-top: var(--space-1);">Portrait Lockup</h3>
             <p class="body-small" style="margin-top: var(--space-2);">
-              <code>assets/Logos/vimc-logo-portrait.png</code> (3435 × 6025 px). Use when the full name is required and vertical space is ample while horizontal width is constrained.
+              <code>assets/Logos/vimc-logo-portrait.png</code> · 3435 × 6025 px
             </p>
           </article>
 
-          <!-- Mark alone -->
           <article class="card-compact">
             <div class="logo-stage">
               <div class="mark-examples">
-                <div class="app-tile" title="Square app tile">
+                <div class="app-tile">
                   <img src="assets/Logos/vimc-mark.png" alt="VIMC logo">
                 </div>
-                <div class="avatar-circle" style="width: 64px; height: 64px;" title="Circular avatar">
+                <div class="avatar-circle" style="width: 64px; height: 64px;">
                   <img src="assets/Logos/vimc-mark.png" alt="VIMC logo" style="height: 42px;">
                 </div>
               </div>
             </div>
-            <span class="label" style="color: var(--heading);">Constrained Spaces Only</span>
+            <span class="label" style="color: var(--heading);">Mark</span>
             <h3 class="h3" style="margin-top: var(--space-1);">Drop Mark</h3>
             <p class="body-small" style="margin-top: var(--space-2);">
-              <code>assets/Logos/vimc-mark.png</code> (1218 × 1762 px). Reserved for avatars, square tiles, and app icons where a full lockup cannot fit. Never pair with re-typed wordmark text.
+              <code>assets/Logos/vimc-mark.png</code> · 1218 × 1762 px
             </p>
           </article>
         </div>
 
-        <!-- Favicons & Usage Guardrails -->
-        <div class="grid-2" style="margin-top: var(--space-8);">
-          <div class="card">
-            <span class="label eyebrow">Browser &amp; Device Icons</span>
-            <h3 class="h2">Favicon Suite</h3>
-            <p class="body-small" style="margin-top: var(--space-2);">
-              Supplied in <code>assets/favicons/</code> for browser tabs, iOS home screens, Android manifests, and pinned tiles.
-            </p>
-            <div class="favicon-strip">
-              <div class="favicon-item">
-                <div class="favicon-frame"><img src="assets/favicons/favicon-16x16.png" width="16" height="16" alt="VIMC logo"></div>
-                <span class="body-small">16×16</span>
-              </div>
-              <div class="favicon-item">
-                <div class="favicon-frame"><img src="assets/favicons/favicon-32x32.png" width="32" height="32" alt="VIMC logo"></div>
-                <span class="body-small">32×32</span>
-              </div>
-              <div class="favicon-item">
-                <div class="favicon-frame"><img src="assets/favicons/apple-touch-icon.png" width="48" height="48" alt="VIMC logo"></div>
-                <span class="body-small">Apple Touch</span>
-              </div>
-              <div class="favicon-item">
-                <div class="favicon-frame"><img src="assets/favicons/android-chrome-192x192.png" width="56" height="56" alt="VIMC logo"></div>
-                <span class="body-small">Chrome 192</span>
-              </div>
-              <div class="favicon-item">
-                <div class="favicon-frame"><img src="assets/favicons/drop_narrowcrop.png" style="height: 48px; width: auto;" alt="VIMC logo"></div>
-                <span class="body-small">Narrow crop</span>
-              </div>
+        <div class="card" style="margin-top: var(--space-8);">
+          <span class="label eyebrow">Assets · <code>assets/favicons/</code></span>
+          <h3 class="h2">Favicons &amp; App Icons</h3>
+          <div class="favicon-strip">
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/favicon-16x16.png" width="16" height="16" alt="VIMC logo"></div>
+              <span class="body-small"><code>favicon-16x16.png</code></span>
             </div>
-          </div>
-
-          <div class="card">
-            <span class="label eyebrow">Brand Protection</span>
-            <h3 class="h2">Logo Usage Rules</h3>
-            <ul class="rule-list">
-              <li class="rule-item rule-do">
-                <span class="rule-badge">Do</span>
-                <span class="body-small">Place lockups and the drop mark exclusively on <code>white</code> / <code>--surface</code> with unmodified proportions.</span>
-              </li>
-              <li class="rule-item rule-do">
-                <span class="rule-badge">Do</span>
-                <span class="body-small">Use <code>alt="VIMC logo"</code> and let circular UI avatars echo the circles in the drop mark.</span>
-              </li>
-              <li class="rule-item rule-dont">
-                <span class="rule-badge">Don't</span>
-                <span class="body-small">Never place any logo on <code>vimc-navy</code>, <code>vimc-blue</code>, or photographs—no white-out version exists.</span>
-              </li>
-              <li class="rule-item rule-dont">
-                <span class="rule-badge">Don't</span>
-                <span class="body-small">Never recolour, stretch, add shadows to the circles, or pair <code>vimc-mark.png</code> with re-typed text.</span>
-              </li>
-            </ul>
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/favicon-32x32.png" width="32" height="32" alt="VIMC logo"></div>
+              <span class="body-small"><code>favicon-32x32.png</code></span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/apple-touch-icon.png" width="48" height="48" alt="VIMC logo"></div>
+              <span class="body-small"><code>apple-touch-icon.png</code></span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/android-chrome-192x192.png" width="56" height="56" alt="VIMC logo"></div>
+              <span class="body-small"><code>android-chrome-192x192.png</code></span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/mstile-150x150.png" width="56" height="56" alt="VIMC logo"></div>
+              <span class="body-small"><code>mstile-150x150.png</code></span>
+            </div>
+            <div class="favicon-item">
+              <div class="favicon-frame"><img src="assets/favicons/drop_narrowcrop.png" style="height: 48px; width: auto;" alt="VIMC logo"></div>
+              <span class="body-small"><code>drop_narrowcrop.png</code></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Colour & Contrast -->
+    <!-- 2. Colour -->
     <section class="ds-section" id="colour">
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 02</span>
-          <h2 class="h1">Colour Palette, Semantic Tokens &amp; WCAG AA Contrast</h2>
-          <p class="body">
-            Interfaces are built from four official brand colours mapped to semantic role tokens. Four additional blues sampled from the logo artwork are reserved for charts, illustrations, and <code>--surface-tint</code> callouts.
-          </p>
+          <h2 class="h1">Colour Tokens &amp; Surface Pairings</h2>
         </div>
 
-        <!-- Official Palette -->
-        <h3 class="h2" style="margin-bottom: var(--space-4);">Official Interface Palette</h3>
+        <h3 class="h2" style="margin-bottom: var(--space-4);">Official Palette</h3>
         <div class="grid-4">
           <div class="swatch-card">
             <div class="swatch-fill" style="background: var(--vimc-blue); color: var(--white);">
               <span>vimc-blue</span>
-              <span>4.75:1 on white</span>
+              <span>#0077c2</span>
             </div>
             <div class="swatch-body">
-              <div><code>--vimc-blue</code> · <code>#0077c2</code></div>
-              <p class="body-small">The one primary action, underlined links, and selected states. Never use for body text on <code>logo-sky</code> (3.3:1).</p>
+              <div><code>--vimc-blue</code></div>
+              <p class="body-small">Aliases: <code>--accent</code>, <code>--link</code> · 4.75:1 vs <code>--white</code></p>
             </div>
           </div>
 
           <div class="swatch-card">
             <div class="swatch-fill" style="background: var(--vimc-navy); color: var(--white);">
               <span>vimc-navy</span>
-              <span>11.4:1 on white</span>
+              <span>#203380</span>
             </div>
             <div class="swatch-body">
-              <div><code>--vimc-navy</code> · <code>#203380</code></div>
-              <p class="body-small">Headings, navigation bars, focus rings, and emphasis. Passes AAA on white (11.4:1) and AA on <code>logo-sky</code> (8.0:1).</p>
+              <div><code>--vimc-navy</code></div>
+              <p class="body-small">Aliases: <code>--heading</code>, <code>--focus-ring</code> · 11.4:1 vs <code>--white</code></p>
             </div>
           </div>
 
           <div class="swatch-card">
             <div class="swatch-fill" style="background: var(--white); color: var(--black); border-bottom: 1px solid var(--border-subtle);">
               <span>white</span>
-              <span>Surface</span>
+              <span>#ffffff</span>
             </div>
             <div class="swatch-body">
-              <div><code>--white</code> · <code>#ffffff</code></div>
-              <p class="body-small">Page and card background (<code>--surface</code>), logo backdrop, and <code>--on-accent</code> text over blue or navy fills.</p>
+              <div><code>--white</code></div>
+              <p class="body-small">Aliases: <code>--surface</code>, <code>--on-accent</code></p>
             </div>
           </div>
 
           <div class="swatch-card">
             <div class="swatch-fill" style="background: var(--black); color: var(--white);">
               <span>black</span>
-              <span>21:1 on white</span>
+              <span>#000000</span>
             </div>
             <div class="swatch-body">
-              <div><code>--black</code> · <code>#000000</code></div>
-              <p class="body-small">Default running body text (<code>--ink</code>) on both <code>--surface</code> (21:1) and <code>--surface-tint</code> (14.8:1).</p>
+              <div><code>--black</code></div>
+              <p class="body-small">Alias: <code>--ink</code> · 21:1 vs <code>--white</code></p>
             </div>
           </div>
         </div>
 
-        <!-- Logo / Chart Palette -->
-        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Logo Artwork &amp; Chart Series Blues (Ordered by Lightness)</h3>
+        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Logo &amp; Chart Series Palette</h3>
         <div class="grid-4">
           <div class="swatch-card">
             <div class="swatch-fill" style="background: var(--logo-navy); color: var(--white);">
@@ -1209,7 +1102,7 @@
             </div>
             <div class="swatch-body">
               <div><code>--logo-navy</code></div>
-              <p class="body-small">Darkest chart series &amp; illustration fill (sampled from "VACCINE IMPACT"). In UI chrome, use <code>--vimc-navy</code> instead.</p>
+              <p class="body-small">Series 1</p>
             </div>
           </div>
 
@@ -1220,7 +1113,7 @@
             </div>
             <div class="swatch-body">
               <div><code>--logo-blue</code></div>
-              <p class="body-small">Second chart series &amp; illustration fill (sampled from "MODELLING CONSORTIUM"). In UI chrome, use <code>--vimc-blue</code>.</p>
+              <p class="body-small">Series 2</p>
             </div>
           </div>
 
@@ -1231,7 +1124,7 @@
             </div>
             <div class="swatch-body">
               <div><code>--logo-cyan</code></div>
-              <p class="body-small">Third chart series &amp; decorative fills only. 2.5:1 on white—never use for text or meaningful borders on white.</p>
+              <p class="body-small">Series 3</p>
             </div>
           </div>
 
@@ -1241,49 +1134,52 @@
               <span>#aae0fa</span>
             </div>
             <div class="swatch-body">
-              <div><code>--logo-sky</code> / <code>--surface-tint</code></div>
-              <p class="body-small">Fourth chart series, callouts, and highlighted rows behind <code>--ink</code> or <code>--heading</code>. Too light for borders (1.4:1).</p>
+              <div><code>--logo-sky</code></div>
+              <p class="body-small">Series 4 · Alias: <code>--surface-tint</code></p>
             </div>
           </div>
         </div>
 
-        <!-- Semantic Contrast Pairings -->
-        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Approved Semantic Pairings vs Disallowed Combinations</h3>
+        <h3 class="h2" style="margin: var(--space-8) 0 var(--space-4);">Semantic Pairings &amp; Extended UI Tokens</h3>
         <div class="pairing-grid">
           <div class="pairing-box" style="background: var(--surface); color: var(--ink);">
-            <span class="label" style="color: var(--heading);">Pass · 21:1 &amp; 11.4:1</span>
+            <span class="label" style="color: var(--heading);"><code>--surface</code> · 21:1 / 11.4:1</span>
             <div class="h3">Heading &amp; Ink on Surface</div>
-            <p class="body-small">Default reading surface with <a href="#colour">underlined link (4.75:1)</a>.</p>
+            <p class="body-small">Body copy with <a href="#colour">underlined link</a> (4.75:1).</p>
           </div>
 
           <div class="pairing-box on-tint" style="background: var(--surface-tint); color: var(--ink);">
-            <span class="label" style="color: var(--heading);">Pass · 8.0:1 &amp; 14.8:1</span>
-            <div class="h3" style="color: var(--heading);">Heading &amp; Ink on Surface-Tint</div>
-            <p class="body-small">Callouts and selected table rows use <a href="#colour">navy underlined links</a>.</p>
+            <span class="label" style="color: var(--heading);"><code>--surface-tint</code> · 14.8:1 / 8.0:1</span>
+            <div class="h3" style="color: var(--heading);">Heading &amp; Ink on Tint</div>
+            <p class="body-small">Tinted panel with <a href="#colour">underlined heading link</a>.</p>
           </div>
 
           <div class="pairing-box" style="background: var(--accent); color: var(--on-accent); border-color: var(--accent);">
-            <span class="label" style="color: var(--on-accent);">Pass · 4.75:1</span>
+            <span class="label" style="color: var(--on-accent);"><code>--accent</code> · 4.75:1</span>
             <div class="h3" style="color: var(--on-accent);">On-Accent on Accent</div>
-            <p class="body-small" style="color: var(--on-accent);">Used for the single primary action button and selected filter pills.</p>
+            <p class="body-small" style="color: var(--on-accent);"><code>--on-accent</code> over <code>--accent</code> fill.</p>
           </div>
 
           <div class="pairing-box" style="background: var(--vimc-navy); color: var(--white); border-color: var(--vimc-navy);">
-            <span class="label" style="color: var(--logo-sky);">Pass · 11.4:1</span>
+            <span class="label" style="color: var(--logo-sky);"><code>--vimc-navy</code> · 11.4:1</span>
             <div class="h3" style="color: var(--white);">White on VIMC Navy</div>
-            <p class="body-small" style="color: var(--white);">High-contrast utility headers and emphasis bars (without logos).</p>
+            <p class="body-small" style="color: var(--white);"><code>--white</code> over <code>--vimc-navy</code> fill.</p>
           </div>
 
-          <div class="pairing-box" style="background: var(--surface-tint); border: 2px dashed var(--status-error);">
-            <span class="label" style="color: var(--status-error);">Do Not Use · 3.3:1 Fail</span>
-            <div class="h3" style="color: var(--heading);">Avoid vimc-blue body on Tint</div>
-            <p class="body-small" style="color: var(--ink);"><code>--vimc-blue</code> on <code>--surface-tint</code> is 3.3:1, failing WCAG AA for body copy. Use <code>--ink</code> or <code>--heading</code>.</p>
+          <div class="pairing-box" style="background: var(--surface-muted); border-color: var(--border-subtle);">
+            <span class="label" style="color: var(--heading);">Extended Neutrals</span>
+            <div class="h3">Muted Surface &amp; Borders</div>
+            <p class="body-small" style="color: var(--ink-muted);"><code>--surface-muted</code>, <code>--ink-muted</code>, <code>--border-subtle</code></p>
           </div>
 
-          <div class="pairing-box" style="background: var(--surface); border: 2px dashed var(--status-error);">
-            <span class="label" style="color: var(--status-error);">Do Not Use · 2.5:1 Fail</span>
-            <div class="h3" style="color: var(--heading);">Avoid logo-cyan text or borders</div>
-            <p class="body-small" style="color: var(--ink);"><code>--logo-cyan</code> (2.5:1) and <code>--logo-sky</code> (1.4:1) are strictly for chart fills and tinted panels, never text.</p>
+          <div class="pairing-box" style="background: var(--surface); border-color: var(--border-subtle);">
+            <span class="label" style="color: var(--heading);">Extended Status Palette</span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1);">
+              <span class="tag tag-success">✓ Success</span>
+              <span class="tag tag-warning">! Warning</span>
+              <span class="tag tag-error">✕ Error</span>
+            </div>
+            <p class="body-small">Congruent page-level status fills, borders, and text.</p>
           </div>
         </div>
       </div>
@@ -1294,10 +1190,7 @@
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 03</span>
-          <h2 class="h1">Typography — Montserrat Variable Font</h2>
-          <p class="body">
-            Everything is set in <strong>Montserrat</strong> (<code>fonts/</code>, SIL Open Font License). To keep font rendering crisp and efficient, interfaces restrict usage to <strong>three weights</strong>: <code>400</code> (body), <code>600</code> (sub-headings &amp; labels), and <code>700</code> (display &amp; page titles), plus <code>400</code> italic.
-          </p>
+          <h2 class="h1">Typography — Montserrat Specimens</h2>
         </div>
 
         <div class="spec-table-wrap">
@@ -1305,42 +1198,30 @@
             <thead>
               <tr>
                 <th class="label">Class</th>
-                <th class="label">Specs</th>
-                <th class="label">Specimen &amp; Intended Usage</th>
+                <th class="label">Metrics</th>
+                <th class="label">Specimen</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>.display</code></td>
                 <td class="body-small">48 / 56px · <strong>700</strong> · <code>--heading</code></td>
-                <td>
-                  <div class="display">Vaccine Impact Modelling Consortium</div>
-                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Landing page titles.</div>
-                </td>
+                <td><div class="display">Vaccine Impact Modelling Consortium</div></td>
               </tr>
               <tr>
                 <td><code>.h1</code></td>
                 <td class="body-small">32 / 40px · <strong>700</strong> · <code>--heading</code></td>
-                <td>
-                  <div class="h1">Reporting Portal</div>
-                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Standard application page titles.</div>
-                </td>
+                <td><div class="h1">Reporting Portal</div></td>
               </tr>
               <tr>
                 <td><code>.h2</code></td>
                 <td class="body-small">24 / 32px · <strong>600</strong> · <code>--heading</code></td>
-                <td>
-                  <div class="h2">Burden estimates</div>
-                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Major section headings.</div>
-                </td>
+                <td><div class="h2">Burden estimates</div></td>
               </tr>
               <tr>
                 <td><code>.h3</code></td>
                 <td class="body-small">20 / 28px · <strong>600</strong> · <code>--heading</code></td>
-                <td>
-                  <div class="h3">Measles, 2000–2030</div>
-                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Card titles, dialog headers, and sub-sections.</div>
-                </td>
+                <td><div class="h3">Measles, 2000–2030</div></td>
               </tr>
               <tr>
                 <td><code>.body</code></td>
@@ -1352,17 +1233,12 @@
               <tr>
                 <td><code>.body-small</code></td>
                 <td class="body-small">14 / 20px · <strong>400</strong> · <code>--ink</code></td>
-                <td>
-                  <p class="body-small">Last run 21 October 2026 · Table cells, packet hashes, timestamps, and figure captions.</p>
-                </td>
+                <td><p class="body-small">Last run 21 October 2026 · 200 stochastic runs · Touchstone 202610gavi-4</p></td>
               </tr>
               <tr>
                 <td><code>.label</code></td>
                 <td class="body-small">12 / 16px · <strong>600</strong> · +0.08em</td>
-                <td>
-                  <div class="label" style="color: var(--heading);">MODELLING GROUP</div>
-                  <div class="body-small" style="color: var(--ink-muted); margin-top: var(--space-1);">Eyebrows and table column headers only—echoing the uppercase wordmark. Never set full sentences in <code>.label</code>.</div>
-                </td>
+                <td><div class="label" style="color: var(--heading);">MODELLING GROUP</div></td>
               </tr>
             </tbody>
           </table>
@@ -1375,74 +1251,58 @@
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 04</span>
-          <h2 class="h1">Spacing Rhythm &amp; Corner Radii</h2>
-          <p class="body">
-            Layout spacing steps on a strict 4px scale, while border radii progress from crisp 4px inputs to full circular pills that echo the circles of the VIMC drop mark.
-          </p>
+          <h2 class="h1">Spacing &amp; Radius Tokens</h2>
         </div>
 
         <div class="grid-2">
-          <!-- Spacing -->
           <div class="card">
-            <span class="label eyebrow">4px Spatial Scale</span>
-            <h3 class="h2" style="margin-bottom: var(--space-4);">Spacing Tokens</h3>
+            <span class="label eyebrow">Scale</span>
+            <h3 class="h2" style="margin-bottom: var(--space-4);">Spacing</h3>
 
             <div class="space-row">
               <code>--space-1</code>
               <span class="body-small"><strong>4px</strong></span>
-              <div>
-                <div class="space-bar" style="width: var(--space-1);"></div>
-                <span class="body-small">Icon-to-label gap; tight inline spacing.</span>
-              </div>
+              <div class="space-bar" style="width: var(--space-1);"></div>
             </div>
 
             <div class="space-row">
               <code>--space-2</code>
               <span class="body-small"><strong>8px</strong></span>
-              <div>
-                <div class="space-bar" style="width: var(--space-2);"></div>
-                <span class="body-small">Gap between related controls; vertical table cell padding.</span>
-              </div>
+              <div class="space-bar" style="width: var(--space-2);"></div>
             </div>
 
             <div class="space-row">
               <code>--space-4</code>
               <span class="body-small"><strong>16px</strong></span>
-              <div>
-                <div class="space-bar" style="width: var(--space-4);"></div>
-                <span class="body-small">Button &amp; compact card horizontal padding; gap between form fields.</span>
-              </div>
+              <div class="space-bar" style="width: var(--space-4);"></div>
             </div>
 
             <div class="space-row" style="border-bottom: none;">
               <code>--space-8</code>
               <span class="body-small"><strong>32px</strong></span>
-              <div>
-                <div class="space-bar" style="width: var(--space-8);"></div>
-                <span class="body-small">Section rhythm, major card padding, and multi-column grid gaps.</span>
-              </div>
+              <div class="space-bar" style="width: var(--space-8);"></div>
             </div>
           </div>
 
-          <!-- Radii -->
           <div class="card">
-            <span class="label eyebrow">Corner Geometry</span>
-            <h3 class="h2" style="margin-bottom: var(--space-4);">Radius Tokens</h3>
-            <div class="grid-3">
+            <span class="label eyebrow">Corners</span>
+            <h3 class="h2" style="margin-bottom: var(--space-4);">Border Radius</h3>
+            <div class="grid-2" style="gap: var(--space-4);">
               <div>
-                <div class="radius-demo-box" style="border-radius: var(--radius-sm);">4px</div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-sm); margin-bottom: var(--space-2);">4px</div>
                 <code>--radius-sm</code>
-                <p class="body-small" style="margin-top: var(--space-1);">Inputs, selects, tags, and standard buttons.</p>
               </div>
               <div>
-                <div class="radius-demo-box" style="border-radius: var(--radius-md);">8px</div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-md); margin-bottom: var(--space-2);">8px</div>
                 <code>--radius-md</code>
-                <p class="body-small" style="margin-top: var(--space-1);">Cards, panels, tables, and dialogs (use <code>--radius-sm</code> on the left corners when paired with a 4px <code>border-left</code>).</p>
               </div>
               <div>
-                <div class="radius-demo-box" style="border-radius: var(--radius-full);">9999px</div>
+                <div class="radius-demo-box" style="border: none; border-left: 4px solid var(--vimc-navy); border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm); margin-bottom: var(--space-2);">4px / 8px</div>
+                <code>--radius-sm</code> + <code>--radius-md</code>
+              </div>
+              <div>
+                <div class="radius-demo-box" style="border-radius: var(--radius-full); margin-bottom: var(--space-2);">9999px</div>
                 <code>--radius-full</code>
-                <p class="body-small" style="margin-top: var(--space-1);">Filter pills and circular avatars echoing the logo circles.</p>
               </div>
             </div>
           </div>
@@ -1455,33 +1315,27 @@
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 05</span>
-          <h2 class="h1">UI Components, Forms, Status &amp; Keyboard Focus</h2>
-          <p class="body">
-            Interactive controls maintain clear hierarchy—reserving <code>--accent</code> for the single primary action and active selection—and display a 2px solid <code>--focus-ring</code> offset by 2px of <code>--surface</code> on keyboard focus.
-          </p>
+          <h2 class="h1">UI Components, Forms &amp; Status States</h2>
         </div>
 
         <div class="grid-2">
           <!-- Buttons, Focus, Pills & Tags -->
           <div class="card form-stack">
             <div>
-              <span class="label eyebrow">Actions &amp; Hierarchy</span>
+              <span class="label eyebrow">Actions</span>
               <h3 class="h2">Buttons &amp; Focus Ring</h3>
-              <p class="body-small" style="margin-top: var(--space-1);">
-                Press <kbd>Tab</kbd> across controls or inspect the persistent focus specimen below.
-              </p>
               <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4);">
                 <button class="btn btn-primary" type="button">Publish packet</button>
                 <button class="btn btn-secondary" type="button">Download CSV</button>
-                <button class="btn btn-secondary focus-demo" type="button">Keyboard focus (2px + 2px)</button>
+                <button class="btn btn-secondary focus-demo" type="button">Focused state</button>
                 <button class="btn btn-ghost" type="button">Reset filters</button>
                 <button class="btn btn-secondary" type="button" disabled>Archived</button>
               </div>
             </div>
 
             <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
-              <span class="label eyebrow">Selection (<code>--radius-full</code>)</span>
-              <h3 class="h3" style="margin-bottom: var(--space-2);">Scenario Filter Pills</h3>
+              <span class="label eyebrow">Pills</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Scenario Selector</h3>
               <div class="pill-group" role="group" aria-label="Vaccination scenario selector">
                 <button type="button" class="pill scenario-pill" aria-pressed="true">Default vaccination</button>
                 <button type="button" class="pill scenario-pill" aria-pressed="false">No vaccination baseline</button>
@@ -1490,8 +1344,8 @@
             </div>
 
             <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
-              <span class="label eyebrow">Metadata Badges (<code>--radius-sm</code>)</span>
-              <h3 class="h3" style="margin-bottom: var(--space-2);">Tags &amp; Congruent Status</h3>
+              <span class="label eyebrow">Badges</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Tags</h3>
               <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
                 <span class="tag">Stochastic · 200 runs</span>
                 <span class="tag tag-tint">Pinned touchstone</span>
@@ -1502,11 +1356,8 @@
             </div>
 
             <div style="padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
-              <span class="label eyebrow">Modal Overlay (<code>--radius-md</code>)</span>
-              <h3 class="h3" style="margin-bottom: var(--space-2);">Confirmation Dialog</h3>
-              <p class="body-small" style="margin-bottom: var(--space-2);">
-                Demonstrates native keyboard trap, backdrop, focus ring, and single primary action.
-              </p>
+              <span class="label eyebrow">Overlay</span>
+              <h3 class="h3" style="margin-bottom: var(--space-2);">Modal Dialog</h3>
               <button class="btn btn-secondary btn-sm" type="button" id="open-dialog-card">Open packet release dialog</button>
             </div>
           </div>
@@ -1514,8 +1365,8 @@
           <!-- Form Controls & Status Alerts -->
           <div class="card form-stack">
             <div>
-              <span class="label eyebrow">Data Entry (<code>--radius-sm</code>, <code>--space-4</code> gap)</span>
-              <h3 class="h2">Form Controls</h3>
+              <span class="label eyebrow">Inputs</span>
+              <h3 class="h2">Form Controls &amp; Alerts</h3>
             </div>
 
             <form class="form-stack" onsubmit="event.preventDefault();">
@@ -1527,7 +1378,7 @@
                   <option>PHE / UKHSA — Rubella Structured</option>
                   <option>University of Notre Dame — Yellow Fever</option>
                 </select>
-                <span class="body-small field-hint">Select the consortium group submitting burden estimates.</span>
+                <span class="body-small field-hint">Consortium group submitting burden estimates.</span>
               </div>
 
               <div class="field">
@@ -1536,10 +1387,10 @@
               </div>
 
               <div class="field">
-                <label class="field-label" for="cohort-error-input">Target birth cohort range (validation example)</label>
+                <label class="field-label" for="cohort-error-input">Target birth cohort range</label>
                 <input class="input input-error" id="cohort-error-input" type="text" value="1995–2045" aria-invalid="true" aria-describedby="cohort-err">
                 <span class="body-small field-error-msg" id="cohort-err">
-                  <span aria-hidden="true">✕</span> Touchstone <code>202610gavi-4</code> requires cohorts within 2000–2030.
+                  <span aria-hidden="true">✕</span> Touchstone <code>202610gavi-4</code> accepts cohorts within 2000–2030.
                 </span>
               </div>
 
@@ -1554,7 +1405,6 @@
               </fieldset>
             </form>
 
-            <!-- Congruent Status Alerts -->
             <div class="alert alert-success">
               <span class="alert-icon" aria-hidden="true">✓</span>
               <div>
@@ -1570,6 +1420,14 @@
                 <p class="body-small">Re-run scheduled when October coverage inputs are finalised.</p>
               </div>
             </div>
+
+            <div class="alert alert-error">
+              <span class="alert-icon" aria-hidden="true">✕</span>
+              <div>
+                <div class="h3" style="font-size: 16px; line-height: 22px; color: var(--status-error);">Checksum mismatch in draft upload</div>
+                <p class="body-small">Country stratify file <code>iso3_burden_2026.csv</code> failed verification.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1580,132 +1438,110 @@
       <div class="container">
         <div class="section-header">
           <span class="label eyebrow">Section 06</span>
-          <h2 class="h1">Data Visualisation — Lightness-Ordered Blues &amp; Direct Labels</h2>
-          <p class="body">
-            Charts use the four logo blues ordered strictly by lightness—<code>logo-navy</code>, <code>logo-blue</code>, <code>logo-cyan</code>, <code>logo-sky</code>—so neighbouring series differ in luminance as well as hue. Every series is labelled directly rather than relying on colour alone.
-          </p>
+          <h2 class="h1">Data Visualisation</h2>
         </div>
 
         <div class="grid-2">
-          <!-- Chart 1: Grouped/Horizontal Direct-Labelled Series -->
           <figure class="card" style="margin: 0;">
-            <span class="label eyebrow">Figure 01 · Categorical Series</span>
+            <span class="label eyebrow">Figure 01 · Categorical Bar Series</span>
             <h3 class="h2">Modelled Deaths Averted by Disease (2000–2030)</h3>
             <p class="body-small" style="margin-top: var(--space-1); margin-bottom: var(--space-4);">
-              Central estimates across 117 VIMC focus countries (millions of deaths averted). Neighbours step sequentially from darkest to palest logo blue.
+              Central estimates across 117 VIMC focus countries (millions of deaths averted).
             </p>
 
             <svg class="chart-svg" viewBox="0 0 500 250" role="img" aria-labelledby="chart1-title chart1-desc">
               <title id="chart1-title">Bar chart of modelled deaths averted by disease, 2000 to 2030</title>
-              <desc id="chart1-desc">Measles: 56.4 million (logo-navy); Hepatitis B: 31.8 million (logo-blue); HPV: 19.2 million (logo-cyan); Yellow fever: 11.6 million (logo-sky).</desc>
+              <desc id="chart1-desc">Measles: 56.4 million; Hepatitis B: 31.8 million; HPV: 19.2 million; Yellow fever: 11.6 million.</desc>
 
-              <!-- Subtle gridlines -->
               <line x1="130" y1="20" x2="130" y2="210" stroke="#203380" stroke-width="1.5"/>
               <line x1="230" y1="20" x2="230" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
               <line x1="330" y1="20" x2="330" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
               <line x1="430" y1="20" x2="430" y2="210" stroke="#c8d1e6" stroke-dasharray="3 3"/>
 
-              <!-- Row 1: logo-navy -->
               <text x="120" y="52" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Measles</text>
               <rect x="130" y="32" width="282" height="30" rx="4" fill="#25327b"/>
               <text x="420" y="52" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">56.4M</text>
 
-              <!-- Row 2: logo-blue -->
               <text x="120" y="98" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Hepatitis B</text>
               <rect x="130" y="78" width="159" height="30" rx="4" fill="#0e76bc"/>
               <text x="297" y="98" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">31.8M</text>
 
-              <!-- Row 3: logo-cyan -->
               <text x="120" y="144" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">HPV</text>
               <rect x="130" y="124" width="96" height="30" rx="4" fill="#00aeef"/>
               <text x="234" y="144" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">19.2M</text>
 
-              <!-- Row 4: logo-sky (paired with thin navy stroke only for crispness, direct label in black) -->
               <text x="120" y="190" text-anchor="end" font-family="Montserrat, sans-serif" font-size="13" font-weight="600" fill="#203380">Yellow fever</text>
               <rect x="130" y="170" width="58" height="30" rx="4" fill="#aae0fa"/>
               <text x="196" y="190" font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#000000">11.6M</text>
 
-              <!-- Axis labels -->
               <text x="130" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">0M</text>
               <text x="230" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">20M</text>
               <text x="330" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">40M</text>
               <text x="430" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">60M</text>
             </svg>
             <figcaption class="body-small" style="margin-top: var(--space-2); color: var(--ink-muted);">
-              Series order: <code>--logo-navy</code> → <code>--logo-blue</code> → <code>--logo-cyan</code> → <code>--logo-sky</code>.
+              Tokens: <code>--logo-navy</code>, <code>--logo-blue</code>, <code>--logo-cyan</code>, <code>--logo-sky</code>
             </figcaption>
           </figure>
 
-          <!-- Chart 2: Trajectory + Stacked Band with Direct End-of-Line Labels -->
           <figure class="card" style="margin: 0;">
             <span class="label eyebrow">Figure 02 · Scenario Trajectories</span>
-            <h3 class="h2">Cumulative DALYs Averted (Millions)</h3>
+            <h3 class="h2">Cumulative DALYs Averted (2000–2030)</h3>
             <p class="body-small" style="margin-top: var(--space-1); margin-bottom: var(--space-4);">
-              Direct end-of-line labels and distinct stroke markers ensure scenarios remain legible without relying on colour alone.
+              Undiscounted DALYs averted across routine, campaign, and IA2030 scenarios (billions).
             </p>
 
             <svg class="chart-svg" viewBox="0 0 520 250" role="img" aria-labelledby="chart2-title chart2-desc">
               <title id="chart2-title">Cumulative DALYs averted from 2000 to 2030 across three scenarios</title>
-              <desc id="chart2-desc">IA2030 accelerated reaches 3,420M (with 95% uncertainty band in logo-sky); Default routine + SIA reaches 2,890M; Routine MCV1 only reaches 1,940M.</desc>
+              <desc id="chart2-desc">IA2030 target reaches 3.42B with 95% credible interval; Default + SIA reaches 2.89B; Routine only reaches 1.94B.</desc>
 
-              <!-- Grid -->
               <line x1="48" y1="30" x2="345" y2="30" stroke="#c8d1e6" stroke-dasharray="3 3"/>
               <line x1="48" y1="85" x2="345" y2="85" stroke="#c8d1e6" stroke-dasharray="3 3"/>
               <line x1="48" y1="140" x2="345" y2="140" stroke="#c8d1e6" stroke-dasharray="3 3"/>
               <line x1="48" y1="195" x2="345" y2="195" stroke="#203380" stroke-width="1.5"/>
 
-              <!-- Y-axis ticks -->
               <text x="40" y="34" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">3.5B</text>
               <text x="40" y="89" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2.4B</text>
               <text x="40" y="144" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">1.2B</text>
               <text x="40" y="199" text-anchor="end" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">0</text>
 
-              <!-- 95% Uncertainty ribbon in logo-sky -->
               <polygon points="48,195 147,150 246,88 345,22 345,52 246,110 147,164 48,195" fill="#aae0fa" opacity="0.85"/>
 
-              <!-- Line 1 (Highest): logo-navy -->
               <polyline fill="none" stroke="#25327b" stroke-width="3" points="48,195 147,157 246,98 345,36"/>
               <circle cx="345" cy="36" r="4.5" fill="#25327b"/>
               <text x="355" y="34" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#203380">IA2030 target (3.42B)</text>
-              <text x="355" y="49" font-family="Montserrat, sans-serif" font-size="11" fill="#000000">Band: 95% CrI (logo-sky)</text>
+              <text x="355" y="49" font-family="Montserrat, sans-serif" font-size="11" fill="#000000">95% CrI band</text>
 
-              <!-- Line 2 (Middle): logo-blue -->
               <polyline fill="none" stroke="#0e76bc" stroke-width="3" stroke-dasharray="7 4" points="48,195 147,162 246,115 345,68"/>
               <rect x="341" y="64" width="8" height="8" fill="#0e76bc"/>
               <text x="355" y="73" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#000000">Default + SIA (2.89B)</text>
 
-              <!-- Line 3 (Lower): logo-cyan -->
               <polyline fill="none" stroke="#00aeef" stroke-width="3" points="48,195 147,172 246,142 345,112"/>
               <polygon points="345,106 350,116 340,116" fill="#00aeef"/>
               <text x="355" y="116" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#000000">Routine only (1.94B)</text>
 
-              <!-- X-axis years -->
               <text x="48" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2000</text>
               <text x="147" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2010</text>
               <text x="246" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2020</text>
               <text x="345" y="218" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" fill="#000000">2030</text>
             </svg>
             <figcaption class="body-small" style="margin-top: var(--space-2); color: var(--ink-muted);">
-              <code>--logo-sky</code> shades the 95% credible interval behind <code>--logo-navy</code>, <code>--logo-blue</code>, and <code>--logo-cyan</code>.
+              Tokens: <code>--logo-navy</code>, <code>--logo-blue</code>, <code>--logo-cyan</code>, <code>--logo-sky</code>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 7. End-to-End Application Demo: Reporting Portal -->
+    <!-- 7. Reporting Portal -->
     <section class="ds-section" id="reporting-portal" style="border-bottom: none;">
       <div class="container">
         <div class="section-header">
-          <span class="label eyebrow">Section 07 · Integrated Application Preview</span>
-          <h2 class="h1">Reporting Portal — Live Interactive Composition</h2>
-          <p class="body">
-            Putting every token together in a realistic <strong>Reporting Portal</strong> packet workspace: white logo header, pill disease filters, KPI cards, a <code>--surface-tint</code> callout, and a packet table where clicking or pinning a row highlights it with <code>--surface-tint</code>.
-          </p>
+          <span class="label eyebrow">Section 07 · Application Composition</span>
+          <h2 class="h1">Reporting Portal</h2>
         </div>
 
         <div class="portal-shell">
-          <!-- Embedded Portal Header (white surface for logo) -->
           <div class="portal-topbar">
             <div class="brand-lockup">
               <img src="assets/Logos/vimc-logo-landscape.png" alt="VIMC logo" style="height: var(--logo-h); width: auto; object-fit: contain;">
@@ -1829,7 +1665,6 @@
     </section>
   </main>
 
-  <!-- Sample Dialog (radius-md, focus-ring, single primary action) -->
   <dialog class="vimc-dialog" id="packet-dialog" aria-labelledby="dialog-title">
     <span class="label eyebrow">Reporting Portal · Packet Release</span>
     <h2 class="h2" id="dialog-title">Publish burden packet to consortium?</h2>
@@ -1854,7 +1689,7 @@
         <span class="body-small brand-wordmark-aligned">Vaccine Impact Modelling Consortium · Design System Sample Page</span>
       </div>
       <div class="body-small">
-        Typeface: Montserrat (SIL Open Font License, <a href="fonts/OFL.txt">OFL.txt</a>) · Tokens: <a href="tokens.css">tokens.css</a> &amp; <a href="tokens.json">tokens.json</a>
+        Specification: <a href="README.md">README.md</a> · Tokens: <a href="tokens.css">tokens.css</a> &amp; <a href="tokens.json">tokens.json</a> · License: <a href="fonts/OFL.txt">OFL.txt</a>
       </div>
     </div>
   </footer>
